@@ -1,0 +1,228 @@
+---
+import "../styles/global.css";
+import site from "../data/site.json";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: string;
+  currentPath?: string;
+  structuredData?: Record<string, unknown>;
+  includeLightbox?: boolean;
+  showCtaBand?: boolean;
+}
+
+const {
+  title,
+  description = "",
+  canonicalPath = "/",
+  ogType = "article",
+  currentPath = "/",
+  structuredData,
+  includeLightbox = false,
+  showCtaBand = true
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonicalUrl}>
+
+  <!-- OGP -->
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={title}>
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:site_name" content={site.companyName}>
+  <meta property="og:locale" content="ja_JP">
+
+  {structuredData && (
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  )}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <p class="header-tagline">{site.headerTagline}</p>
+        <span>{site.serviceArea}</span>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a class="site-logo" href="/" aria-label={`${site.companyName} トップページ`}>
+        <span class="site-logo-main">{site.companyName}</span>
+        <span class="site-logo-sub">{site.tagline}</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="メインメニュー">
+        <ul class="nav-list">
+          {site.nav.map((item) => (
+            <li>
+              <a
+                class="nav-link"
+                href={item.href}
+                aria-current={currentPath === item.href ? "page" : undefined}
+              >
+                {item.label}<small>{item.en}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="header-tel-box">
+        <span class="header-tel-label">お電話でのご相談・ご依頼</span>
+        <a class="header-tel-number" href={`tel:${site.telHref}`}>{site.tel}</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        メニュー
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-title">{site.companyName}</span>
+      <button type="button" class="menu-close" data-menu-close aria-label="メニューを閉じる">閉じる</button>
+    </div>
+    <nav aria-label="スマートフォンメニュー">
+      <ul class="mobile-nav-list">
+        <li>
+          <a
+            class="mobile-nav-link"
+            href="/"
+            aria-current={currentPath === "/" ? "page" : undefined}
+          >
+            トップページ<small>HOME</small>
+          </a>
+        </li>
+        {site.nav.map((item) => (
+          <li>
+            <a
+              class="mobile-nav-link"
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}<small>{item.en}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <slot />
+
+    {showCtaBand && (
+      <section class="cta-band" aria-label="お問い合わせ・求人案内">
+        <div class="container cta-grid">
+          <div class="cta-card">
+            <div>
+              <span class="section-en" style="color: #fbbf24;">{site.ctaContact.eyebrow}</span>
+              <h3>{site.ctaContact.title}</h3>
+              <p style="margin-top: 8px;">{site.ctaContact.description}</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a class="btn btn-accent" href={`tel:${site.telHref}`}>電話：{site.tel}</a>
+              <a class="btn btn-outline" href="/contact/">お問い合わせフォームへ</a>
+            </div>
+          </div>
+
+          <div class="cta-card">
+            <div>
+              <span class="section-en" style="color: #fbbf24;">{site.ctaRecruit.eyebrow}</span>
+              <h3>{site.ctaRecruit.title}</h3>
+              <p style="margin-top: 8px;">{site.ctaRecruit.description}</p>
+            </div>
+            <div>
+              <a class="btn btn-outline" href="/recruit/">求人情報・募集要項を見る</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-company-name">{site.companyName}</p>
+          <p style="margin: 0 0 8px;">
+            {site.postalCode} {site.address}
+          </p>
+          <p style="margin: 0;">
+            TEL：<a href={`tel:${site.telHref}`} style="color: #ffffff;">{site.tel}</a><br>
+            FAX：{site.fax}
+          </p>
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 12px; color: #ffffff; font-size: 1rem;">コンテンツ</h3>
+          <ul class="footer-links">
+            <li><a href="/">トップページ</a></li>
+            <li><a href="/business/">事業内容</a></li>
+            <li><a href="/strong/">当社の強み</a></li>
+            <li><a href="/result/">工事実績</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 12px; color: #ffffff; font-size: 1rem;">企業情報・採用</h3>
+          <ul class="footer-links">
+            <li><a href="/company/">会社概要</a></li>
+            <li><a href="/contact/">お問い合わせ</a></li>
+            <li><a href="/recruit/">求人情報</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>{site.license}</span>
+        <small>{site.copyright}</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom CTA -->
+  <div class="mobile-sticky-bar" aria-label="クイックメニュー">
+    <a class="btn btn-primary" href={`tel:${site.telHref}`}>電話で相談</a>
+    <a class="btn btn-accent" href="/contact/">お問い合わせ</a>
+  </div>
+
+  {includeLightbox && (
+    <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="拡大表示を閉じる">閉じる</button>
+      <div class="lightbox-content">
+        <img class="lightbox-img" data-lightbox-img src="" alt="">
+        <p class="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </div>
+  )}
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
