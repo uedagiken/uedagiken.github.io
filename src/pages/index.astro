@@ -1,0 +1,241 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import site from "../data/site.json";
+import home from "../data/home.json";
+import business from "../data/business.json";
+import company from "../data/company.json";
+
+const allResults = (await getCollection("results")).sort(
+  (a, b) => (a.data.order ?? 100) - (b.data.order ?? 100)
+);
+const featured = allResults.filter((item) => item.data.featured);
+const displayResults = (featured.length > 0 ? featured : allResults).slice(0, 3);
+const mainMethods = business.methods.slice(0, 3);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: site.companyName,
+  url: "https://uedagiken.github.io/",
+  telephone: site.tel,
+  faxNumber: site.fax,
+  address: {
+    "@type": "PostalAddress",
+    postalCode: site.postalCode.replace("〒", ""),
+    addressRegion: "千葉県",
+    addressLocality: "千葉市花見川区",
+    streetAddress: "朝日ヶ丘4-12-1 コープ野村新検見川1-210",
+    addressCountry: "JP"
+  },
+  areaServed: ["東京都", "千葉県", "神奈川県", "埼玉県", "関東一円"]
+};
+---
+
+<BaseLayout
+  title={home.seo.title}
+  description={home.seo.description}
+  canonicalPath="/"
+  ogType="website"
+  currentPath="/"
+  structuredData={structuredData}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">{home.hero.badge}</span>
+        <h1 class="hero-title">{home.hero.title}</h1>
+        <p class="hero-lead">{home.hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="/contact/">{home.hero.primaryBtnLabel}</a>
+          <a class="btn btn-outline" href="/result/">{home.hero.secondaryBtnLabel}</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src={home.hero.image}
+          alt={home.hero.imageAlt}
+          width="800"
+          height="600"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- About & What is Yamadome -->
+  <section class="section">
+    <div class="container">
+      <div class="feature-split">
+        <div class="feature-media">
+          <img
+            src={home.about.image}
+            alt={home.about.imageAlt}
+            width="720"
+            height="540"
+            loading="lazy"
+          >
+        </div>
+
+        <div>
+          <span class="section-en">{home.about.en}</span>
+          <h2 class="section-title">{home.about.title}</h2>
+          <p>{home.about.body}</p>
+
+          <div class="info-box">
+            <h3 style="margin: 0 0 8px; font-size: 1.0625rem; color: var(--color-primary);">
+              {home.about.boxTitle}
+            </h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
+              {home.about.boxBody}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Strengths -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{home.strengths.en}</span>
+        <h2 class="section-title">{home.strengths.title}</h2>
+        <p class="section-lead">{home.strengths.lead}</p>
+      </div>
+
+      <div class="grid grid-3">
+        {home.strengths.items.map((item) => (
+          <article class="card">
+            <div class="card-body">
+              <span class="strength-num" aria-hidden="true">{item.num}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-text">{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-more">
+        <a class="btn btn-primary" href="/strong/">{home.strengths.buttonLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Overview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{home.business.en}</span>
+        <h2 class="section-title">{home.business.title}</h2>
+        <p class="section-lead">{home.business.lead}</p>
+      </div>
+
+      <div class="grid grid-3">
+        {mainMethods.map((method) => (
+          <article class="card">
+            <div class="card-media">
+              <img src={method.image} alt={method.imageAlt} width="640" height="400" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-badge">{method.badge}</span>
+              <h3 class="card-title">{method.title}</h3>
+              <p class="card-text">{method.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="info-box" style="text-align: center;">
+        <strong>{home.business.otherLabel}</strong>{home.business.otherItemsText}
+      </div>
+
+      <div class="section-more">
+        <a class="btn btn-primary" href="/business/">{home.business.buttonLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Results -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{home.resultSection.en}</span>
+        <h2 class="section-title">{home.resultSection.title}</h2>
+        <p class="section-lead">{home.resultSection.lead}</p>
+      </div>
+
+      <div class="grid grid-3">
+        {displayResults.map((item) => (
+          <article class="card">
+            <div class="card-media">
+              <img src={item.data.mainImage} alt={`${item.data.title}の施工写真`} width="640" height="400" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-badge">{item.data.areaLabel}</span>
+              <h3 class="card-title">{item.data.title}</h3>
+              <p class="card-text">
+                {[
+                  item.data.depth ? `掘削深さ：${item.data.depth}` : "",
+                  item.data.workType,
+                  item.data.detail
+                ].filter(Boolean).join(" ／ ")}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-more">
+        <a class="btn btn-primary" href="/result/">{home.resultSection.buttonLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Digest -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{home.companySection.en}</span>
+        <h2 class="section-title">{home.companySection.title}</h2>
+      </div>
+
+      <div class="feature-split">
+        <div class="feature-media">
+          <img
+            src={home.companySection.image}
+            alt={home.companySection.imageAlt}
+            width="720"
+            height="540"
+            loading="lazy"
+          >
+        </div>
+
+        <div>
+          <table class="data-table">
+            <tbody>
+              <tr><th scope="row">会社名</th><td>{company.profile.companyName}</td></tr>
+              <tr><th scope="row">代表取締役</th><td>{company.profile.representative.replace("代表取締役 ", "")}</td></tr>
+              <tr><th scope="row">設立</th><td>{company.profile.established}</td></tr>
+              <tr><th scope="row">資本金</th><td>{company.profile.capital}</td></tr>
+              <tr><th scope="row">従業員数</th><td>{company.profile.employees}</td></tr>
+              <tr><th scope="row">許可証</th><td>{company.profile.license}</td></tr>
+              <tr><th scope="row">所在地</th><td>{company.profile.hqAddress}</td></tr>
+              <tr>
+                <th scope="row">TEL / FAX</th>
+                <td>TEL：<a href={`tel:${site.telHref}`}>{company.profile.tel}</a> ／ FAX：{company.profile.fax}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 24px;">
+            <a class="btn btn-outline" href="/company/">{home.companySection.buttonLabel}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
