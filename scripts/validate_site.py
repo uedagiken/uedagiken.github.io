@@ -2,7 +2,7 @@
 """Check HTML essentials, internal routes, and local assets using only Python stdlib."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 import argparse
 import re
 import sys
@@ -143,6 +143,66 @@ def check_page(path: Path, relative_path: str, built: bool, errors: list[str]) -
                 errors.append(f"{relative_path}: broken local link ({href})")
 
 
+
+def route_key(url_path: str) -> str:
+    path = url_path or "/"
+    if not path.startswith("/"):
+        path = "/" + path
+    if path.endswith("/index.html"):
+        path = path[:-10]
+    if not path.endswith("/") and "." not in path.rsplit("/", 1)[-1]:
+        path += "/"
+    return path
+
+
+def check_route_graph(site: Path, errors: list[str]) -> None:
+    """Ensure every route is reachable from every other route via visible local links."""
+    routes = {
+        "/": site / "index.html",
+        "/business/": site / "business/index.html",
+        "/strong/": site / "strong/index.html",
+        "/result/": site / "result/index.html",
+        "/company/": site / "company/index.html",
+        "/contact/": site / "contact/index.html",
+        "/recruit/": site / "recruit/index.html",
+    }
+    graph = {route: set() for route in routes}
+    for route, file_path in routes.items():
+        try:
+            source = file_path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        parser = PageParser()
+        parser.feed(source)
+        for href in parser.links:
+            parsed = urlsplit(href)
+            if parsed.scheme or parsed.netloc or parsed.path.startswith(("mailto:", "tel:")):
+                continue
+            destination = urljoin("https://internal.example" + route, href)
+            target_route = route_key(urlsplit(destination).path)
+            if target_route in routes and target_route != route:
+                graph[route].add(target_route)
+
+    # Every page must link directly to each other top-level route (global nav + footer).
+    for route, targets in graph.items():
+        missing = sorted(set(routes) - {route} - targets)
+        if missing:
+            errors.append(f"{route}: missing cross-links to {', '.join(missing)}")
+
+    # Verify the whole route graph is strongly connected.
+    for start in routes:
+        visited = set()
+        stack = [start]
+        while stack:
+            current = stack.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            stack.extend(graph.get(current, set()) - visited)
+        if visited != set(routes):
+            errors.append(f"{start}: route graph is not fully connected")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--built", action="store_true", help="Check generated _site output")
@@ -156,6 +216,7 @@ def main() -> None:
         for required in ("assets/css/style.css", "assets/js/main.js", "robots.txt", "404.html"):
             if not (site / required).is_file():
                 errors.append(f"_site missing required file: {required}")
+        check_route_graph(site, errors)
     else:
         for filename in SOURCE_PAGES:
             check_page(ROOT / filename, filename, False, errors)
