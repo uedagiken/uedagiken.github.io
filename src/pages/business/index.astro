@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import business from "../../data/business.json";
+---
+
+<BaseLayout
+  title={business.seo.title}
+  description={business.seo.description}
+  canonicalPath="/business/"
+  currentPath="/business/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-en">{business.heroEn}</span>
+      <h1 class="page-hero-title">{business.heroTitle}</h1>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="/">ホーム</a></li>
+        <li aria-current="page">{business.heroTitle}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Overview -->
+  <section class="section">
+    <div class="container">
+      <div class="feature-split">
+        <div>
+          <span class="section-en">{business.overview.en}</span>
+          <h2 class="section-title">{business.overview.title}</h2>
+          {business.overview.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          <div class="info-box">
+            <strong>{business.overview.boxTitle}</strong><br>
+            {business.overview.boxBody}
+          </div>
+        </div>
+
+        <div class="feature-media">
+          <img src={business.overview.image} alt={business.overview.imageAlt} width="720" height="540" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Methods -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{business.methodsSection.en}</span>
+        <h2 class="section-title">{business.methodsSection.title}</h2>
+        <p class="section-lead">{business.methodsSection.lead}</p>
+      </div>
+
+      <div class="grid" style="gap: 32px;">
+        {business.methods.map((method) => (
+          <article class="card">
+            <div class="feature-split" style="padding: 24px;">
+              <div class="feature-media">
+                <img src={method.image} alt={method.imageAlt} width="640" height="480" loading="lazy">
+              </div>
+              <div>
+                <span class="card-badge">{method.badge}</span>
+                <h3 class="card-title" style="font-size: 1.375rem;">{method.title}</h3>
+                <p>{method.description}</p>
+                {method.feature && (
+                  <p style="margin-bottom: 0; color: var(--color-text-muted); font-size: 0.9375rem;">
+                    <strong>特徴：</strong>{method.feature}
+                  </p>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Works -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{business.otherSection.en}</span>
+        <h2 class="section-title">{business.otherSection.title}</h2>
+        <p class="section-lead">{business.otherSection.lead}</p>
+      </div>
+
+      <div class="grid grid-3">
+        {business.otherWorks.map((work) => (
+          <article class="card">
+            <div class="card-body">
+              <span class="card-badge">{work.num}</span>
+              <h3 class="card-title">{work.title}</h3>
+              <p class="card-text">{work.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-more">
+        <a class="btn btn-primary" href="/result/">{business.otherSection.buttonLabel}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
