@@ -6,3 +6,15 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
 .project-records{background:#fff}.project-record{display:grid;grid-template-columns:54px 1fr auto;gap:20px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}.project-record:last-child{border-bottom:0}.record-no{font:700 14px 'DM Sans',sans-serif;color:var(--orange);letter-spacing:.12em}.project-record h3{font-size:16px;margin:0 0 4px}.project-record p{font-size:12px;color:var(--muted);margin:0}@media(max-width:600px){.project-record{grid-template-columns:34px 1fr;gap:12px;padding:18px 14px}.project-record .tag{grid-column:2;justify-self:start}.record-no{align-self:start;padding-top:3px}}
+
+/* Verbatim business-page content and original-site photo gallery */
+.original-copy{font-size:14px;line-height:2.05;color:var(--ink)}
+.original-copy p{margin:0 0 12px}
+.original-copy p:last-child{margin-bottom:0}
+.original-work-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.original-work-gallery figure{margin:0;min-width:0;background:#fff;overflow:hidden}
+.original-work-gallery img{display:block;width:100%;aspect-ratio:1.56;object-fit:cover;background:#d9e0e0}
+.original-work-gallery figcaption{padding:10px 13px;color:var(--orange);font:700 10px 'DM Sans',sans-serif;letter-spacing:.14em}
+.original-other-copy{margin-top:22px;max-width:900px}
+@media(max-width:900px){.original-work-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.original-copy{font-size:13px}.original-work-gallery{gap:10px}.original-work-gallery img{aspect-ratio:1.35}.original-work-gallery figcaption{padding:8px 10px;font-size:9px}}

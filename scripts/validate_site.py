@@ -98,7 +98,14 @@ def check_page(path: Path, relative_path: str, built: bool, errors: list[str]) -
         if not img.get("alt", "").strip():
             errors.append(f"{relative_path}: image missing alt ({src})")
         if src.startswith(("http://", "https://")):
-            errors.append(f"{relative_path}: remote image dependency ({src})")
+            remote = urlsplit(src)
+            allowed_original_photo = (
+                remote.scheme == "https"
+                and remote.netloc.lower() == "ueda-giken.co.jp"
+                and remote.path.startswith("/business/images/")
+            )
+            if not allowed_original_photo:
+                errors.append(f"{relative_path}: unapproved remote image dependency ({src})")
         elif src and not (base / src).resolve().is_file():
             errors.append(f"{relative_path}: missing local image ({src})")
     for asset in page.assets:
