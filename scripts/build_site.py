@@ -72,14 +72,13 @@ def finalize(html: str, filename: str, base_url: str, allow_indexing: bool) -> s
         else:
             html = html.replace("</head>", og_url + "</head>")
 
-        if filename == "index.html":
-            og_image = f'<meta property="og:image" content="{base_url}/assets/images/ogp-home.png">'
-            if re.search(r'<meta\s+property="og:image"[^>]*>', html, re.I):
-                html = re.sub(r'<meta\s+property="og:image"[^>]*>', og_image, html, count=1, flags=re.I)
-            else:
-                html = html.replace("</head>", og_image + "</head>")
+        og_image = f'<meta property="og:image" content="{base_url}/assets/images/ogp-home.png">'
+        if re.search(r'<meta\s+property="og:image"[^>]*>', html, re.I):
+            html = re.sub(r'<meta\s+property="og:image"[^>]*>', og_image, html, count=1, flags=re.I)
+        else:
+            html = html.replace("</head>", og_image + "</head>")
 
-            # Keep Organization JSON-LD url synchronized with SITE_BASE_URL
+        if filename == "index.html":
             html = re.sub(
                 r'("url"\s*:\s*")https://uedagiken\.github\.io/(")',
                 rf'\g<1>{base_url}/\g<2>',
@@ -103,9 +102,9 @@ def build_404(base_prefix: str) -> str:
   <main class="section">
     <div class="container">
       <p class="eyebrow">404 / PAGE NOT FOUND</p>
-      <h1 class="jp" style="margin:14px 0 12px">ページが見つかりません</h1>
-      <p class="jp muted" style="margin:0 0 28px">お探しのページは移動または削除された可能性があります。以下の主要ページからご覧ください。</p>
-      <div class="hero-actions">
+      <h1 class="jp guide-subtitle">ページが見つかりません</h1>
+      <p class="jp muted measure-md">お探しのページは移動または削除された可能性があります。以下の主要ページからご覧ください。</p>
+      <div class="hero-actions mt-lg">
         <a class="btn" href="{base_prefix}">トップページへ戻る <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn btn--ghost" href="{base_prefix}business/">事業内容</a>
         <a class="btn btn--ghost" href="{base_prefix}contact/">お問い合わせ</a>
