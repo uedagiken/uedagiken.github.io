@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uedagiken.github.io/sitemap.xml
