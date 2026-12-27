@@ -1,0 +1,498 @@
+media:
+  - name: images
+    label: 写真・画像ライブラリ
+    icon: Image01
+    input: public/assets/images
+    output: /assets/images
+    categories: [image]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: サイト共通設定（社名・電話・メニュー）
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: companyName, label: 会社名, type: string, required: true }
+      - { name: tagline, label: 会社キャッチコピー（ロゴ下）, type: string, required: true }
+      - { name: headerTagline, label: ヘッダー最上部の帯文言, type: string }
+      - { name: serviceArea, label: 対応エリア表記, type: string }
+      - { name: tel, label: 電話番号（表示用）, type: string, required: true }
+      - { name: telHref, label: 電話番号（発信リンク用・ハイフンなし）, type: string, required: true }
+      - { name: fax, label: FAX番号, type: string }
+      - { name: postalCode, label: 郵便番号, type: string }
+      - { name: address, label: 本社住所, type: string }
+      - { name: license, label: 建設業許可番号, type: string }
+      - { name: copyright, label: コピーライト表記, type: string }
+      - name: nav
+        label: ナビゲーションメニュー
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 日本語メニュー名, type: string, required: true }
+          - { name: en, label: 英語表記, type: string }
+          - { name: href, label: リンク先パス, type: string, required: true }
+      - name: ctaContact
+        label: 共通CTA（お問い合わせ欄）
+        type: object
+        fields:
+          - { name: eyebrow, label: 英語ラベル, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: description, label: 説明文, type: text }
+      - name: ctaRecruit
+        label: 共通CTA（求人案内欄）
+        type: object
+        fields:
+          - { name: eyebrow, label: 英語ラベル, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: description, label: 説明文, type: text }
+
+  - name: home
+    label: トップページ
+    type: file
+    path: src/data/home.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - name: hero
+        label: ファーストビュー（メイン画像・キャッチ）
+        type: object
+        fields:
+          - { name: badge, label: バッジ文言, type: string }
+          - { name: title, label: メイン見出し, type: string, required: true }
+          - { name: lead, label: リード文, type: text }
+          - { name: primaryBtnLabel, label: ボタン1文言, type: string }
+          - { name: secondaryBtnLabel, label: ボタン2文言, type: string }
+          - name: image
+            label: メイン写真
+            type: image
+            options: { path: public/assets/images/top }
+          - { name: imageAlt, label: メイン写真の代替テキスト, type: string }
+      - name: about
+        label: ウエダ技建とは／山留工事とは
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: body, label: 説明文, type: text }
+          - { name: boxTitle, label: 囲み枠の見出し, type: string }
+          - { name: boxBody, label: 囲み枠の本文, type: text }
+          - name: image
+            label: 写真
+            type: image
+            options: { path: public/assets/images/top }
+          - { name: imageAlt, label: 写真の代替テキスト, type: string }
+      - name: strengths
+        label: 選ばれる3つの強み（概要）
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+          - name: items
+            label: 強みカード
+            type: object
+            list: true
+            fields:
+              - { name: num, label: 番号（例 01）, type: string }
+              - { name: title, label: タイトル, type: string }
+              - { name: text, label: 本文, type: text }
+          - { name: buttonLabel, label: 詳細ボタン文言, type: string }
+      - name: business
+        label: 主な事業内容セクション
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+          - { name: otherLabel, label: その他対応工事の見出し, type: string }
+          - { name: otherItemsText, label: その他対応工事の内容, type: string }
+          - { name: buttonLabel, label: 詳細ボタン文言, type: string }
+      - name: resultSection
+        label: 主な工事実績セクション
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+          - { name: buttonLabel, label: 一覧ボタン文言, type: string }
+      - name: companySection
+        label: 会社概要ダイジェスト
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - name: image
+            label: 会社・資材置場写真
+            type: image
+            options: { path: public/assets/images/common }
+          - { name: imageAlt, label: 写真の代替テキスト, type: string }
+          - { name: buttonLabel, label: 詳細ボタン文言, type: string }
+
+  - name: business
+    label: 事業内容ページ
+    type: file
+    path: src/data/business.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - { name: heroEn, label: ページ英語タイトル, type: string }
+      - { name: heroTitle, label: ページタイトル, type: string }
+      - name: overview
+        label: 山留工事とは？
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - name: paragraphs
+            label: 本文段落
+            type: text
+            list: true
+          - { name: boxTitle, label: 強調枠タイトル, type: string }
+          - { name: boxBody, label: 強調枠本文, type: text }
+          - name: image
+            label: 写真
+            type: image
+            options: { path: public/assets/images/business }
+          - { name: imageAlt, label: 写真の代替テキスト, type: string }
+      - name: methodsSection
+        label: 主な種類セクション見出し
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+      - name: methods
+        label: 山留工事の主な工法（追加・編集可能）
+        type: object
+        list: true
+        fields:
+          - { name: badge, label: バッジ（例 工法 01）, type: string }
+          - { name: title, label: 工法名, type: string, required: true }
+          - { name: description, label: 工法説明, type: text }
+          - { name: feature, label: 特徴, type: text }
+          - name: image
+            label: 工法写真・図解
+            type: image
+            options: { path: public/assets/images/business }
+          - { name: imageAlt, label: 写真の代替テキスト, type: string }
+      - name: otherSection
+        label: その他対応工事セクション見出し
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+          - { name: buttonLabel, label: ボタン文言, type: string }
+      - name: otherWorks
+        label: その他対応工事リスト
+        type: object
+        list: true
+        fields:
+          - { name: num, label: 番号, type: string }
+          - { name: title, label: 工事名, type: string, required: true }
+          - { name: description, label: 説明文, type: text }
+
+  - name: strong
+    label: 当社の強みページ
+    type: file
+    path: src/data/strong.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - { name: heroEn, label: ページ英語タイトル, type: string }
+      - { name: heroTitle, label: ページタイトル, type: string }
+      - name: intro
+        label: 導入セクション
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+      - name: points
+        label: 強み詳細リスト
+        type: object
+        list: true
+        fields:
+          - { name: num, label: 番号, type: string }
+          - { name: title, label: 見出し, type: string, required: true }
+          - { name: description, label: 説明文, type: text }
+          - name: image
+            label: 写真
+            type: image
+            options: { path: public/assets/images/strong }
+          - { name: imageAlt, label: 写真の代替テキスト, type: string }
+      - name: experience
+        label: 実績紹介セクション
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+          - { name: resultBtnLabel, label: 実績ボタン文言, type: string }
+          - { name: businessBtnLabel, label: 工法ボタン文言, type: string }
+
+  - name: results
+    label: 工事実績（一覧・新規追加）
+    type: collection
+    path: src/content/results
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, areaLabel, depth, order, featured]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: 現場・工事名, type: string, required: true }
+      - name: area
+        label: 絞り込み用エリア区分
+        type: select
+        required: true
+        options:
+          values:
+            - { value: tokyo, label: 東京都 }
+            - { value: kanagawa, label: 神奈川県 }
+            - { value: chiba-saitama, label: 千葉県・埼玉県 }
+      - { name: areaLabel, label: 地域ラベル（例 東京都港区）, type: string, required: true }
+      - { name: depth, label: 掘削深さ（例 5m / 空欄可）, type: string }
+      - { name: workType, label: 工事内容（例 山留工事）, type: string }
+      - { name: detail, label: 施工内容（例 腹起し設置状況）, type: string }
+      - { name: featured, label: トップページ・強みページに表示する, type: boolean, default: false }
+      - { name: order, label: 表示順（小さい数字ほど上）, type: number, default: 100 }
+      - name: mainImage
+        label: メイン写真
+        type: image
+        options: { path: public/assets/images/result }
+      - name: gallery
+        label: 追加サブ写真（複数枚選択・アップロード可）
+        type: image
+        options:
+          multiple: true
+          path: public/assets/images/result
+      - { name: body, label: 補足メモ（任意）, type: rich-text }
+
+  - name: resultPage
+    label: 工事実績ページ見出し設定
+    type: file
+    path: src/data/resultPage.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - { name: heroEn, label: ページ英語タイトル, type: string }
+      - { name: heroTitle, label: ページタイトル, type: string }
+      - { name: sectionEn, label: セクション英語見出し, type: string }
+      - { name: sectionTitle, label: セクション見出し, type: string }
+      - { name: sectionLead, label: リード文, type: text }
+
+  - name: company
+    label: 会社概要ページ
+    type: file
+    path: src/data/company.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - { name: heroEn, label: ページ英語タイトル, type: string }
+      - { name: heroTitle, label: ページタイトル, type: string }
+      - { name: sectionEn, label: 英語見出し, type: string }
+      - { name: sectionTitle, label: 見出し, type: string }
+      - name: profile
+        label: 企業基本情報
+        type: object
+        fields:
+          - { name: companyName, label: 会社名, type: string, required: true }
+          - { name: representative, label: 代表, type: string }
+          - { name: established, label: 設立, type: string }
+          - { name: capital, label: 資本金, type: string }
+          - { name: hqAddress, label: 所在地（本社）, type: string }
+          - { name: hqMapUrl, label: 本社 Google Map URL, type: string }
+          - { name: yard1Address, label: 第1資材置場 住所, type: string }
+          - { name: yard1MapUrl, label: 第1資材置場 Google Map URL, type: string }
+          - { name: yard2Address, label: 第2資材置場 住所, type: string }
+          - { name: yard2MapUrl, label: 第2資材置場 Google Map URL, type: string }
+          - { name: tel, label: TEL, type: string }
+          - { name: fax, label: FAX, type: string }
+          - name: businessLines
+            label: 事業内容（行ごと）
+            type: string
+            list: true
+          - { name: license, label: 許可証, type: string }
+          - { name: employees, label: 従業員数, type: string }
+      - name: qualifications
+        label: 保有資格リスト
+        type: string
+        list: true
+      - name: yardGallery
+        label: 第二資材置場 完成までの工程
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+          - name: steps
+            label: 工程写真リスト
+            type: object
+            list: true
+            fields:
+              - { name: badge, label: 工程バッジ, type: string }
+              - { name: title, label: タイトル, type: string }
+              - name: image
+                label: 工程写真
+                type: image
+                options: { path: public/assets/images/company }
+              - { name: imageAlt, label: 写真の代替テキスト, type: string }
+
+  - name: contact
+    label: お問い合わせページ
+    type: file
+    path: src/data/contact.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - { name: heroEn, label: ページ英語タイトル, type: string }
+      - { name: heroTitle, label: ページタイトル, type: string }
+      - name: telBox
+        label: お電話案内ボックス
+        type: object
+        fields:
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: 説明文, type: text }
+      - name: formHeader
+        label: フォーム見出し
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: lead, label: リード文, type: text }
+      - name: formSettings
+        label: フォーム送信設定（Web3Forms等）
+        type: object
+        fields:
+          - { name: actionUrl, label: 送信先URL（例 https://api.web3forms.com/submit）, type: string }
+          - { name: accessKey, label: Web3Forms アクセスキー, type: string }
+          - { name: subject, label: 受信メール件名, type: string }
+          - { name: previewLabel, label: 確認ボタン文言, type: string }
+          - { name: submitLabel, label: 送信ボタン文言, type: string }
+          - { name: unconfiguredNotice, label: 未設定時の案内文, type: text }
+      - name: privacy
+        label: 個人情報保護方針
+        type: object
+        fields:
+          - { name: title, label: 見出し, type: string }
+          - { name: intro, label: 前文, type: text }
+          - name: items
+            label: 条項リスト
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: 条項タイトル, type: string }
+              - { name: body, label: 条項本文, type: text }
+
+  - name: recruit
+    label: 求人情報ページ
+    type: file
+    path: src/data/recruit.json
+    fields:
+      - name: seo
+        label: SEO設定
+        type: object
+        fields:
+          - { name: title, label: ページタイトル, type: string, required: true }
+          - { name: description, label: メタディスクリプション, type: text }
+      - { name: heroEn, label: ページ英語タイトル, type: string }
+      - { name: heroTitle, label: ページタイトル, type: string }
+      - name: message
+        label: 採用メッセージ
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - name: paragraphs
+            label: メッセージ本文（段落ごと）
+            type: text
+            list: true
+          - name: image
+            label: 採用イメージ写真
+            type: image
+            options: { path: public/assets/images/recruit }
+          - { name: imageAlt, label: 写真の代替テキスト, type: string }
+      - name: merits
+        label: 3つのポイント
+        type: object
+        list: true
+        fields:
+          - { name: badge, label: バッジ（例 POINT 01）, type: string }
+          - { name: title, label: 見出し, type: string }
+          - { name: text, label: 説明文, type: text }
+      - name: requirements
+        label: 募集要項
+        type: object
+        fields:
+          - { name: en, label: 英語見出し, type: string }
+          - { name: title, label: 見出し, type: string }
+          - name: rows
+            label: 募集要項テーブル行
+            type: object
+            list: true
+            fields:
+              - { name: label, label: 項目名, type: string, required: true }
+              - { name: value, label: 内容, type: text, required: true }
+
+  - name: advanced
+    label: 内部コード・高度な編集
+    type: group
+    items:
+      - name: global_css
+        label: デザインCSS（global.css）
+        type: file
+        path: src/styles/global.css
+        format: code
+      - name: main_js
+        label: 動作JavaScript（main.js）
+        type: file
+        path: public/assets/js/main.js
+        format: code
+      - name: base_layout
+        label: 共通HTMLレイアウト（BaseLayout.astro）
+        type: file
+        path: src/layouts/BaseLayout.astro
+        format: code
+      - name: robots_txt
+        label: robots.txt
+        type: file
+        path: public/robots.txt
+        format: code
+      - name: sitemap_xml
+        label: sitemap.xml
+        type: file
+        path: public/sitemap.xml
+        format: code
