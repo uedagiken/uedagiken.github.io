@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import site from "../../data/site.json";
+import contact from "../../data/contact.json";
+---
+
+<BaseLayout
+  title={contact.seo.title}
+  description={contact.seo.description}
+  canonicalPath="/contact/"
+  currentPath="/contact/"
+  showCtaBand={false}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-en">{contact.heroEn}</span>
+      <h1 class="page-hero-title">{contact.heroTitle}</h1>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="/">ホーム</a></li>
+        <li aria-current="page">{contact.heroTitle}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container" style="max-width: 880px;">
+      <!-- Phone Panel -->
+      <div class="contact-tel-panel">
+        <div>
+          <p style="margin: 0 0 4px; font-weight: 700; color: var(--color-primary);">{contact.telBox.title}</p>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">{contact.telBox.lead}</p>
+        </div>
+        <div>
+          <div><a class="contact-tel-big" href={`tel:${site.telHref}`}>TEL：{site.tel}</a></div>
+          <div style="font-weight: 700; color: var(--color-text-muted);">FAX：{site.fax}</div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-bottom: 28px;">
+        <span class="section-en">{contact.formHeader.en}</span>
+        <h2 class="section-title">{contact.formHeader.title}</h2>
+        <p class="section-lead">{contact.formHeader.lead}</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="form-card">
+        <form method="POST" action={contact.formSettings.actionUrl || ""} data-contact-form>
+          {contact.formSettings.accessKey && (
+            <>
+              <input type="hidden" name="access_key" value={contact.formSettings.accessKey} />
+              <input type="hidden" name="subject" value={contact.formSettings.subject} />
+              <input type="checkbox" name="botcheck" style="display: none;" />
+            </>
+          )}
+
+          <!-- Step 1: Input -->
+          <div data-form-input>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">
+                  お名前 <span class="badge-required">必須</span>
+                </label>
+                <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-kana">
+                  ふりがな <span class="badge-required">必須</span>
+                </label>
+                <input class="form-control" id="contact-kana" name="kana" type="text" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-company">法人様名</label>
+              <input class="form-control" id="contact-company" name="company" type="text" autocomplete="organization">
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="contact-tel">
+                  お電話番号 <span class="badge-required">必須</span>
+                </label>
+                <input class="form-control" id="contact-tel" name="tel" type="tel" autocomplete="tel" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-fax">FAX番号</label>
+                <input class="form-control" id="contact-fax" name="fax" type="tel">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-email">
+                メールアドレス <span class="badge-required">必須</span>
+              </label>
+              <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="contact-zip">ご住所（郵便番号）</label>
+                <input class="form-control" id="contact-zip" name="zip" type="text" autocomplete="postal-code" placeholder="例：262-0019">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-address">ご住所（住所詳細）</label>
+                <input class="form-control" id="contact-address" name="address" type="text" autocomplete="street-address">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-message">お問い合わせ内容</label>
+              <textarea class="form-control" id="contact-message" name="message" rows="6"></textarea>
+            </div>
+
+            <!-- Privacy Policy -->
+            <section class="privacy-box" aria-label={contact.privacy.title}>
+              <h3 style="margin: 0 0 8px; font-size: 1.0625rem; color: var(--color-primary);">{contact.privacy.title}</h3>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-muted);">{contact.privacy.intro}</p>
+              <ol class="privacy-list">
+                {contact.privacy.items.map((item) => (
+                  <li>
+                    <strong>{item.heading}</strong>{item.body}
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <label class="consent-row">
+              <input type="checkbox" name="privacy_consent" required>
+              <span>個人情報保護方針に同意する <span class="badge-required">必須</span></span>
+            </label>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" data-form-preview>{contact.formSettings.previewLabel}</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Confirm -->
+          <div data-form-confirm hidden>
+            <h3 style="margin: 0 0 12px; color: var(--color-primary);">ご入力内容の確認</h3>
+            <p style="margin: 0 0 20px; color: var(--color-text-muted);">
+              以下の内容でよろしければ「送信する」ボタンを押してください。修正する場合は「入力画面へ戻る」ボタンを押してください。
+            </p>
+
+            <table class="data-table">
+              <tbody data-confirm-list></tbody>
+            </table>
+
+            <div class="form-notice" data-form-notice role="alert">
+              {contact.formSettings.unconfiguredNotice}
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-form-back>入力画面へ戻る</button>
+              <button type="submit" class="btn btn-accent">{contact.formSettings.submitLabel}</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
