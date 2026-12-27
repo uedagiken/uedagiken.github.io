@@ -17,6 +17,16 @@ SOURCE_PAGES = {
     "contact.html": "contact/",
     "recruit.html": "recruit/",
 }
+SOURCE_ROUTE_TO_FILE = {
+    "index.html": "index.html",
+    "": "index.html",
+    "business/": "business.html",
+    "strong/": "strength.html",
+    "result/": "works.html",
+    "company/": "company.html",
+    "contact/": "contact.html",
+    "recruit/": "recruit.html",
+}
 BUILT_PAGES = [
     "index.html", "business/index.html", "strong/index.html", "result/index.html",
     "company/index.html", "contact/index.html", "recruit/index.html",
@@ -133,6 +143,18 @@ def check_page(path: Path, relative_path: str, built: bool, allow_indexing: bool
     if not built and "noindex" not in page.robots:
         errors.append(f"{relative_path}: source files should default to noindex")
 
+    if relative_path in ("index.html", "_site/index.html"):
+        required_home_markers = (
+            'id="about"', 'id="strengths"', 'id="methods"', 'id="projects"',
+            'id="company"', 'id="access"', 'id="contact"', 'id="recruit"',
+            'id="site-paths"', 'GTM-WD3FWGV', 'ogp-home.png',
+            '完全自社設計・自社施工', '豊富な実績と技術', 'あらゆる「土質」を熟知',
+            '043-297-3821', '未経験者も大歓迎です。様々な職種で仲間を募集しています。'
+        )
+        for marker in required_home_markers:
+            if marker not in source:
+                errors.append(f"{relative_path}: missing home content marker ({marker})")
+
     base = path.parent
     for img in page.images:
         src = img.get("src", "")
@@ -160,6 +182,46 @@ def check_page(path: Path, relative_path: str, built: bool, allow_indexing: bool
         if not asset_path.resolve().is_file():
             errors.append(f"{relative_path}: missing local CSS/JS asset ({asset})")
     return page
+
+
+def check_source_links(pages: dict[str, PageParser], errors: list[str]) -> None:
+    all_source_files = set(SOURCE_PAGES)
+    for filename, page in pages.items():
+        if page is None:
+            continue
+        for href in page.links:
+            if not href or href.startswith(("http://", "https://", "tel:", "mailto:", "javascript:")):
+                continue
+            parsed = urlsplit(href)
+            if parsed.path == "" and parsed.fragment:
+                if parsed.fragment not in page.ids:
+                    errors.append(f"{filename}: broken fragment #{parsed.fragment}")
+                continue
+            target_file = SOURCE_ROUTE_TO_FILE.get(parsed.path)
+            if not target_file:
+                target_path = ROOT / parsed.path
+                if not target_path.is_file() and not target_path.is_dir():
+                    errors.append(f"{filename}: broken local link ({href})")
+                continue
+            if parsed.fragment:
+                target_page = pages.get(target_file)
+                if target_page and parsed.fragment not in target_page.ids:
+                    errors.append(f"{filename}: broken cross-page fragment #{parsed.fragment} in ({href})")
+
+        for area_name, link_list in (("header nav", page.nav_links), ("footer links", page.footer_links)):
+            found_files = {
+                SOURCE_ROUTE_TO_FILE.get(urlsplit(h).path)
+                for h in link_list
+                if not h.startswith(("http://", "https://", "tel:", "mailto:"))
+            }
+            missing = sorted(all_source_files - found_files)
+            if missing:
+                errors.append(f"{filename}: {area_name} missing link(s) to {', '.join(missing)}")
+
+        if filename == "contact.html":
+            for h in page.cta_links:
+                if SOURCE_ROUTE_TO_FILE.get(urlsplit(h).path) == "contact.html":
+                    errors.append("contact.html: .cta-band must not link to contact/ itself")
 
 
 def check_built_links_and_graph(site: Path, pages: dict[str, PageParser], errors: list[str]) -> None:
@@ -206,7 +268,6 @@ def check_built_links_and_graph(site: Path, pages: dict[str, PageParser], errors
         if rel == "404.html":
             continue
 
-        # Both header nav and footer links must contain all 7 routes independently
         for area_name, link_list in (("header nav", page.nav_links), ("footer links", page.footer_links)):
             found_routes = {
                 route_key(urlsplit(urljoin(current_url, h)).path)
@@ -217,7 +278,6 @@ def check_built_links_and_graph(site: Path, pages: dict[str, PageParser], errors
             if missing:
                 errors.append(f"_site/{rel}: {area_name} missing route(s): {', '.join(missing)}")
 
-        # Prevent self-referential CTA band on /contact/
         if current_route == "/contact/":
             for h in page.cta_links:
                 if route_key(urlsplit(urljoin(current_url, h)).path) == "/contact/":
@@ -227,6 +287,18 @@ def check_built_links_and_graph(site: Path, pages: dict[str, PageParser], errors
         missing = sorted(all_routes - {route} - targets)
         if missing:
             errors.append(f"{route}: missing cross-links to {', '.join(missing)}")
+
+    for start in all_routes:
+        visited = set()
+        stack = [start]
+        while stack:
+            current = stack.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            stack.extend(graph.get(current, set()) - visited)
+        if visited != all_routes:
+            errors.append(f"{start}: route graph is not fully connected")
 
 
 def main() -> None:
@@ -248,11 +320,13 @@ def main() -> None:
             errors.append("_site missing sitemap.xml when ALLOW_INDEXING=true")
         check_built_links_and_graph(site, parsed_pages, errors)
     else:
+        parsed_sources = {}
         for filename in SOURCE_PAGES:
-            check_page(ROOT / filename, filename, False, False, errors)
+            parsed_sources[filename] = check_page(ROOT / filename, filename, False, False, errors)
         for required in ("assets/css/style.css", "assets/js/main.js", "assets/images/ogp-home.png", "scripts/build_site.py"):
             if not (ROOT / required).is_file():
                 errors.append(f"missing required file: {required}")
+        check_source_links(parsed_sources, errors)
 
     if errors:
         print("SITE VALIDATION FAILED")
