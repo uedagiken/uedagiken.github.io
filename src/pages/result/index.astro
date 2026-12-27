@@ -1,0 +1,139 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import resultPage from "../../data/resultPage.json";
+
+const results = (await getCollection("results")).sort(
+  (a, b) => (a.data.order ?? 100) - (b.data.order ?? 100)
+);
+
+const totalCount = results.length;
+const tokyoCount = results.filter((r) => r.data.area === "tokyo").length;
+const kanagawaCount = results.filter((r) => r.data.area === "kanagawa").length;
+const chibaSaitamaCount = results.filter((r) => r.data.area === "chiba-saitama").length;
+---
+
+<BaseLayout
+  title={resultPage.seo.title}
+  description={resultPage.seo.description}
+  canonicalPath="/result/"
+  currentPath="/result/"
+  includeLightbox={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-en">{resultPage.heroEn}</span>
+      <h1 class="page-hero-title">{resultPage.heroTitle}</h1>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="/">ホーム</a></li>
+        <li aria-current="page">{resultPage.heroTitle}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{resultPage.sectionEn}</span>
+        <h2 class="section-title">{resultPage.sectionTitle}</h2>
+        <p class="section-lead">{resultPage.sectionLead}</p>
+      </div>
+
+      <!-- Region Filter -->
+      <div class="filter-bar" role="group" aria-label="施工エリアで絞り込み">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+          すべて（{totalCount}件）
+        </button>
+        <button type="button" class="filter-btn" data-filter="tokyo" aria-pressed="false">
+          東京都（{tokyoCount}件）
+        </button>
+        <button type="button" class="filter-btn" data-filter="kanagawa" aria-pressed="false">
+          神奈川県（{kanagawaCount}件）
+        </button>
+        <button type="button" class="filter-btn" data-filter="chiba-saitama" aria-pressed="false">
+          千葉県・埼玉県（{chibaSaitamaCount}件）
+        </button>
+      </div>
+
+      <!-- Result Cards -->
+      <div class="grid grid-3" id="result-grid">
+        {await Promise.all(results.map(async (item, index) => {
+          const { Content } = await render(item);
+          const hasBody = Boolean(item.body && item.body.trim().length > 0);
+          return (
+            <article class="card result-card" data-area={item.data.area}>
+              {item.data.mainImage && (
+                <div class="card-media">
+                  <a
+                    class="result-photo-link"
+                    href={item.data.mainImage}
+                    data-lightbox-trigger
+                    data-caption={item.data.title}
+                  >
+                    <img
+                      src={item.data.mainImage}
+                      alt={`${item.data.title}のメイン施工写真`}
+                      width="640"
+                      height="400"
+                      loading={index < 3 ? "eager" : "lazy"}
+                    >
+                    <span class="result-photo-hint">拡大</span>
+                  </a>
+                </div>
+              )}
+
+              <div class="card-body">
+                <span class="card-badge">{item.data.areaLabel}</span>
+                <h3 class="card-title">{item.data.title}</h3>
+
+                <dl class="result-meta">
+                  {item.data.depth && (
+                    <div class="result-meta-row"><dt>掘削深さ</dt><dd>{item.data.depth}</dd></div>
+                  )}
+                  {item.data.workType && (
+                    <div class="result-meta-row"><dt>工事内容</dt><dd>{item.data.workType}</dd></div>
+                  )}
+                  {item.data.detail && (
+                    <div class="result-meta-row"><dt>施工内容</dt><dd>{item.data.detail}</dd></div>
+                  )}
+                </dl>
+
+                {hasBody && (
+                  <div style="margin-top: 10px; font-size: 0.875rem; color: var(--color-text-muted);">
+                    <Content />
+                  </div>
+                )}
+
+                {item.data.gallery && item.data.gallery.length > 0 && (
+                  <div class="result-thumbs" aria-label="その他の現場写真">
+                    {item.data.gallery.map((photo, pIndex) => (
+                      <a
+                        class="result-thumb-link"
+                        href={photo}
+                        data-lightbox-trigger
+                        data-caption={`${item.data.title} 現場写真${pIndex + 1}`}
+                      >
+                        <img
+                          src={photo}
+                          alt={`${item.data.title} 写真${pIndex + 1}`}
+                          width="160"
+                          height="120"
+                          loading="lazy"
+                        >
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        }))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
