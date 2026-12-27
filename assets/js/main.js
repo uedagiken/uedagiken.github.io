@@ -48,7 +48,9 @@
       }
     });
     const desktopMedia = window.matchMedia('(min-width: 901px)');
-    const handleMediaChange = (e) => { if (e.matches) closeMenu(false); };
+    const handleMediaChange = (e) => {
+      if (e.matches) closeMenu(false);
+    };
     if (desktopMedia.addEventListener) {
       desktopMedia.addEventListener('change', handleMediaChange);
     } else if (desktopMedia.addListener) {
