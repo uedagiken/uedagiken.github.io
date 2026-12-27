@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import company from "../../data/company.json";
+---
+
+<BaseLayout
+  title={company.seo.title}
+  description={company.seo.description}
+  canonicalPath="/company/"
+  currentPath="/company/"
+  includeLightbox={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-en">{company.heroEn}</span>
+      <h1 class="page-hero-title">{company.heroTitle}</h1>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="/">ホーム</a></li>
+        <li aria-current="page">{company.heroTitle}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Profile Table -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{company.sectionEn}</span>
+        <h2 class="section-title">{company.sectionTitle}</h2>
+      </div>
+
+      <table class="data-table">
+        <tbody>
+          <tr><th scope="row">会社名</th><td>{company.profile.companyName}</td></tr>
+          <tr><th scope="row">代表</th><td>{company.profile.representative}</td></tr>
+          <tr><th scope="row">設立</th><td>{company.profile.established}</td></tr>
+          <tr><th scope="row">資本金</th><td>{company.profile.capital}</td></tr>
+          <tr>
+            <th scope="row">所在地（本社）</th>
+            <td>
+              {company.profile.hqAddress}<br>
+              {company.profile.hqMapUrl && (
+                <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
+                  Google Mapで見る（新しいタブで開きます）
+                </a>
+              )}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">第1資材置場</th>
+            <td>
+              {company.profile.yard1Address}<br>
+              {company.profile.yard1MapUrl && (
+                <a class="map-link-btn" href={company.profile.yard1MapUrl} target="_blank" rel="noopener noreferrer">
+                  Google Mapで見る（新しいタブで開きます）
+                </a>
+              )}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">第2資材置場</th>
+            <td>
+              {company.profile.yard2Address}<br>
+              {company.profile.yard2MapUrl && (
+                <a class="map-link-btn" href={company.profile.yard2MapUrl} target="_blank" rel="noopener noreferrer">
+                  Google Mapで見る（新しいタブで開きます）
+                </a>
+              )}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">TEL</th>
+            <td><a href={`tel:${company.profile.tel.replace(/-/g, "")}`}>{company.profile.tel}</a></td>
+          </tr>
+          <tr><th scope="row">FAX</th><td>{company.profile.fax}</td></tr>
+          <tr>
+            <th scope="row">事業内容</th>
+            <td>
+              {company.profile.businessLines.map((line, i) => (
+                <>
+                  {i > 0 && <br>}
+                  {line}
+                </>
+              ))}
+            </td>
+          </tr>
+          <tr><th scope="row">許可証</th><td>{company.profile.license}</td></tr>
+          <tr>
+            <th scope="row">保有資格</th>
+            <td>
+              <ul class="qual-list">
+                {company.qualifications.map((qual) => (
+                  <li class="qual-item">{qual}</li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+          <tr><th scope="row">従業員数</th><td>{company.profile.employees}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Yard Progress Gallery -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-en">{company.yardGallery.en}</span>
+        <h2 class="section-title">{company.yardGallery.title}</h2>
+        <p class="section-lead">{company.yardGallery.lead}</p>
+      </div>
+
+      <div class="grid grid-3">
+        {company.yardGallery.steps.map((step) => (
+          <article class="card">
+            <div class="card-media">
+              <a
+                class="gallery-photo-link"
+                href={step.image}
+                data-lightbox-trigger
+                data-caption={step.imageAlt}
+              >
+                <img src={step.image} alt={step.imageAlt} width="640" height="400" loading="lazy">
+                <span class="gallery-hint">拡大</span>
+              </a>
+            </div>
+            <div class="card-body">
+              <span class="card-badge">{step.badge}</span>
+              <h3 class="card-title">{step.title}</h3>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
