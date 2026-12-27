@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ｜有限会社ウエダ技建（関東の山留工事・お見積り）</title>
+  <meta name="description" content="有限会社ウエダ技建へのお問い合わせページ。山留工事のご依頼・お見積り・構造計算のご相談は、お電話（043-297-3821）またはお問い合わせフォームよりご連絡ください。">
+  <link rel="canonical" href="https://uedagiken.github.io/contact/">
+
+  <!-- OGP -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="お問い合わせ｜有限会社ウエダ技建">
+  <meta property="og:description" content="山留工事・掘削工事・H鋼加工・地盤改良に関するご相談はお電話またはお問い合わせフォームより承ります。">
+  <meta property="og:url" content="https://uedagiken.github.io/contact/">
+  <meta property="og:site_name" content="有限会社ウエダ技建">
+  <meta property="og:locale" content="ja_JP">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Contact Page Specific Styles */
+    .contact-tel-panel {
+      background-color: var(--color-primary-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .contact-tel-big {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--color-primary);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .form-card {
+      background-color: #ffffff;
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 768px) {
+      .form-card {
+        padding: 36px;
+      }
+    }
+    .form-row-2 {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .consent-row input {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .privacy-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: var(--color-text-muted);
+    }
+    .form-notice {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-accent-soft);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .form-notice.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <p class="header-tagline">関東の山留工事はおまかせください｜構造計算・図面・施工管理</p>
+        <span>対応エリア：東京都・千葉県を中心に関東一円</span>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a class="site-logo" href="../index.html" aria-label="有限会社ウエダ技建 トップページ">
+        <span class="site-logo-main">有限会社ウエダ技建</span>
+        <span class="site-logo-sub">日本の基礎を支える山留工事技術</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="メインメニュー">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../business/index.html">事業内容<small>BUSINESS</small></a></li>
+          <li><a class="nav-link" href="../strong/index.html">当社の強み<small>STRONG</small></a></li>
+          <li><a class="nav-link" href="../result/index.html">工事実績<small>RESULT</small></a></li>
+          <li><a class="nav-link" href="../company/index.html">会社概要<small>COMPANY</small></a></li>
+          <li><a class="nav-link" href="../contact/index.html" aria-current="page">お問い合わせ<small>CONTACT</small></a></li>
+          <li><a class="nav-link" href="../recruit/index.html">求人情報<small>RECRUIT</small></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tel-box">
+        <span class="header-tel-label">お電話でのご相談・ご依頼</span>
+        <a class="header-tel-number" href="tel:0432973821">043-297-3821</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        メニュー
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-title">有限会社ウエダ技建</span>
+      <button type="button" class="menu-close" data-menu-close aria-label="メニューを閉じる">閉じる</button>
+    </div>
+    <nav aria-label="スマートフォンメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../index.html">トップページ<small>HOME</small></a></li>
+        <li><a class="mobile-nav-link" href="../business/index.html">事業内容<small>BUSINESS</small></a></li>
+        <li><a class="mobile-nav-link" href="../strong/index.html">当社の強み<small>STRONG</small></a></li>
+        <li><a class="mobile-nav-link" href="../result/index.html">工事実績<small>RESULT</small></a></li>
+        <li><a class="mobile-nav-link" href="../company/index.html">会社概要<small>COMPANY</small></a></li>
+        <li><a class="mobile-nav-link" href="../contact/index.html" aria-current="page">お問い合わせ<small>CONTACT</small></a></li>
+        <li><a class="mobile-nav-link" href="../recruit/index.html">求人情報<small>RECRUIT</small></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero-en">CONTACT</span>
+        <h1 class="page-hero-title">お問い合わせ</h1>
+      </div>
+    </section>
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <div class="container">
+        <ol class="breadcrumb-list">
+          <li><a href="../index.html">ホーム</a></li>
+          <li aria-current="page">お問い合わせ</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="section">
+      <div class="container" style="max-width: 880px;">
+        <!-- Phone Direct Panel -->
+        <div class="contact-tel-panel">
+          <div>
+            <p style="margin: 0 0 4px; font-weight: 700; color: var(--color-primary);">お電話・FAXでのお問い合わせ</p>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
+              お急ぎのご相談や現場調査のご依頼はお電話にてお気軽にお問い合わせください。
+            </p>
+          </div>
+          <div>
+            <div><a class="contact-tel-big" href="tel:0432973821">TEL：043-297-3821</a></div>
+            <div style="font-weight: 700; color: var(--color-text-muted);">FAX：043-297-3825</div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-bottom: 28px;">
+          <span class="section-en">MAIL FORM</span>
+          <h2 class="section-title">お問い合わせフォーム</h2>
+          <p class="section-lead">必要項目をご入力の上、確認ボタンを押して下さい。</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+          <!-- ※外部フォーム（Web3Forms等）を接続する際は action にエンドポイントURLを設定します -->
+          <form method="post" action="" data-contact-form>
+            <!-- Step 1: Input -->
+            <div data-form-input>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">
+                    お名前 <span class="badge-required">必須</span>
+                  </label>
+                  <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-kana">
+                    ふりがな <span class="badge-required">必須</span>
+                  </label>
+                  <input class="form-control" id="contact-kana" name="kana" type="text" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-company">法人様名</label>
+                <input class="form-control" id="contact-company" name="company" type="text" autocomplete="organization">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="contact-tel">
+                    お電話番号 <span class="badge-required">必須</span>
+                  </label>
+                  <input class="form-control" id="contact-tel" name="tel" type="tel" autocomplete="tel" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-fax">FAX番号</label>
+                  <input class="form-control" id="contact-fax" name="fax" type="tel">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">
+                  メールアドレス <span class="badge-required">必須</span>
+                </label>
+                <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" required>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="contact-zip">ご住所（郵便番号）</label>
+                  <input class="form-control" id="contact-zip" name="zip" type="text" autocomplete="postal-code" placeholder="例：262-0019">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-address">ご住所（住所詳細）</label>
+                  <input class="form-control" id="contact-address" name="address" type="text" autocomplete="street-address">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">お問い合わせ内容</label>
+                <textarea class="form-control" id="contact-message" name="message" rows="6"></textarea>
+              </div>
+
+              <!-- Privacy Policy -->
+              <section class="privacy-box" aria-label="個人情報保護方針">
+                <h3 style="margin: 0 0 8px; font-size: 1.0625rem; color: var(--color-primary);">個人情報保護方針</h3>
+                <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-muted);">
+                  有限会社ウエダ技建（以下「当社」）は、お客様からお預かりする個人情報の重要性を認識し、以下の通り適切に取り扱います。
+                </p>
+                <ol class="privacy-list">
+                  <li>
+                    <strong>個人情報の収集・利用目的について：</strong>
+                    当社は、お問い合わせへのご回答、お見積り・工事のご相談、採用応募へのご連絡など、業務上必要な範囲内で個人情報を収集・利用いたします。
+                  </li>
+                  <li>
+                    <strong>個人情報の第三者提供について：</strong>
+                    法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供いたしません。
+                  </li>
+                  <li>
+                    <strong>個人情報の管理・保護について：</strong>
+                    お預かりした個人情報の漏えい・滅失・毀損を防止するため、適切な安全管理措置を講じます。
+                  </li>
+                  <li>
+                    <strong>個人情報の開示・訂正・削除について：</strong>
+                    ご本人から個人情報の開示・訂正・削除等のお申し出があった場合、ご本人確認のうえ速やかに対応いたします。
+                  </li>
+                  <li>
+                    <strong>法令・規範の遵守と継続的改善：</strong>
+                    当社は個人情報に関する法令およびその他の規範を遵守し、本方針の内容を適宜見直し、改善に努めます。
+                  </li>
+                </ol>
+              </section>
+
+              <label class="consent-row">
+                <input type="checkbox" name="privacy_consent" required>
+                <span>個人情報保護方針に同意する <span class="badge-required">必須</span></span>
+              </label>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" data-form-preview>確認ボタンを押して下さい（内容確認へ）</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Confirm -->
+            <div data-form-confirm hidden>
+              <h3 style="margin: 0 0 12px; color: var(--color-primary);">ご入力内容の確認</h3>
+              <p style="margin: 0 0 20px; color: var(--color-text-muted);">
+                以下の内容でよろしければ「送信する」ボタンを押してください。修正する場合は「戻る」ボタンを押してください。
+              </p>
+
+              <table class="data-table">
+                <tbody data-confirm-list></tbody>
+              </table>
+
+              <div class="form-notice" data-form-notice role="alert">
+                現在、メール送信先サーバー（Web3Forms等）の接続設定が未完了のためフォームからの送信ができません。恐れ入りますが、お急ぎの場合はお電話（<a href="tel:0432973821">043-297-3821</a>）にてご連絡ください。
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" data-form-back>入力画面へ戻る</button>
+                <button type="submit" class="btn btn-accent">この内容で送信する</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-company-name">有限会社ウエダ技建</p>
+          <p style="margin: 0 0 8px;">
+            〒262-0019 千葉県千葉市花見川区朝日ヶ丘4-12-1<br>
+            コープ野村新検見川1-210
+          </p>
+          <p style="margin: 0;">
+            TEL：<a href="tel:0432973821" style="color: #ffffff;">043-297-3821</a><br>
+            FAX：043-297-3825
+          </p>
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 12px; color: #ffffff; font-size: 1rem;">コンテンツ</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">トップページ</a></li>
+            <li><a href="../business/index.html">事業内容</a></li>
+            <li><a href="../strong/index.html">当社の強み</a></li>
+            <li><a href="../result/index.html">工事実績</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 12px; color: #ffffff; font-size: 1rem;">企業情報・採用</h3>
+          <ul class="footer-links">
+            <li><a href="../company/index.html">会社概要</a></li>
+            <li><a href="../contact/index.html">お問い合わせ</a></li>
+            <li><a href="../recruit/index.html">求人情報</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>千葉県知事許可 第042646号</span>
+        <small>&copy; 有限会社ウエダ技建 All Rights Reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom CTA -->
+  <div class="mobile-sticky-bar" aria-label="クイックメニュー">
+    <a class="btn btn-primary" href="tel:0432973821">電話で相談</a>
+    <a class="btn btn-accent" href="../contact/index.html">お問い合わせ</a>
+  </div>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script>
+    (() => {
+      const form = document.querySelector("[data-contact-form]");
+      const notice = document.querySelector("[data-form-notice]");
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        if (!form.getAttribute("action")) {
+          e.preventDefault();
+          if (notice) notice.classList.add("is-visible");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
