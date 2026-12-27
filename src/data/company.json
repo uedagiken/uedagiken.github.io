@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "title": "会社概要｜有限会社ウエダ技建（千葉市花見川区・山留工事専門）",
+    "description": "有限会社ウエダ技建の会社概要。所在地（本社・第1資材置場・第2資材置場）、許可証（千葉県知事許可 第042646号）、保有資格一覧、第二資材置場 完成までの工程をご紹介します。"
+  },
+  "heroEn": "COMPANY",
+  "heroTitle": "会社概要",
+  "sectionEn": "PROFILE",
+  "sectionTitle": "企業情報",
+  "profile": {
+    "companyName": "有限会社ウエダ技建",
+    "representative": "代表取締役 上田 正一",
+    "established": "平成3年 8月 1日",
+    "capital": "3,000,000円",
+    "hqAddress": "〒262-0019 千葉県千葉市花見川区朝日ヶ丘4-12-1 コープ野村新検見川1-210",
+    "hqMapUrl": "https://goo.gl/maps/r1wC594v4bH2",
+    "yard1Address": "〒262-0012 千葉県千葉市花見川区千種町312-2",
+    "yard1MapUrl": "https://goo.gl/maps/uR758s1iT4K2",
+    "yard2Address": "〒262-0041 千葉県千葉市花見川区柏井町415-2",
+    "yard2MapUrl": "https://goo.gl/maps/r4262oR83mA2",
+    "tel": "043-297-3821",
+    "fax": "043-297-3825",
+    "businessLines": [
+      "土留工事全般（親杭横矢板工法、シートパイル圧入工法、地中連続壁（SMW）工法など）",
+      "H鋼の加工 ／ 仮設構台工事 ／ 現場造成杭工事 ／ 地盤改良工事 ／ 地質調査"
+    ],
+    "license": "千葉県知事許可 第042646号",
+    "employees": "9人"
+  },
+  "qualifications": [
+    "1級土木施工管理技士",
+    "2級建築施工管理技士",
+    "小型移動式クレーン",
+    "車両系建設機械（基礎工事用）",
+    "車両系建設機械（整地等）",
+    "玉掛け",
+    "アーク溶接",
+    "ガス溶接"
+  ],
+  "yardGallery": {
+    "en": "STORAGE YARD",
+    "title": "第二資材置場 完成までの工程",
+    "lead": "資材の安定供給と迅速な現場搬入を支える第2資材置場の整備工程をご紹介します。写真をクリックすると拡大できます。",
+    "steps": [
+      {
+        "badge": "工程 01",
+        "title": "整備工程 1",
+        "image": "/assets/images/company/flow_01.jpg",
+        "imageAlt": "第二資材置場 完成までの工程 写真1"
+      },
+      {
+        "badge": "工程 02",
+        "title": "整備工程 2",
+        "image": "/assets/images/company/flow_02.jpg",
+        "imageAlt": "第二資材置場 完成までの工程 写真2"
+      },
+      {
+        "badge": "工程 03",
+        "title": "整備工程 3",
+        "image": "/assets/images/company/flow_03.jpg",
+        "imageAlt": "第二資材置場 完成までの工程 写真3"
+      }
+    ]
+  }
+}
