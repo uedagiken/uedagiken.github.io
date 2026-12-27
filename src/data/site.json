@@ -1,0 +1,31 @@
+{
+  "companyName": "有限会社ウエダ技建",
+  "tagline": "日本の基礎を支える山留工事技術",
+  "headerTagline": "関東の山留工事はおまかせください｜構造計算・図面・施工管理",
+  "serviceArea": "対応エリア：東京都・千葉県を中心に関東一円",
+  "tel": "043-297-3821",
+  "telHref": "0432973821",
+  "fax": "043-297-3825",
+  "postalCode": "〒262-0019",
+  "address": "千葉県千葉市花見川区朝日ヶ丘4-12-1 コープ野村新検見川1-210",
+  "license": "千葉県知事許可 第042646号",
+  "copyright": "© 有限会社ウエダ技建 All Rights Reserved.",
+  "nav": [
+    { "label": "事業内容", "en": "BUSINESS", "href": "/business/" },
+    { "label": "当社の強み", "en": "STRONG", "href": "/strong/" },
+    { "label": "工事実績", "en": "RESULT", "href": "/result/" },
+    { "label": "会社概要", "en": "COMPANY", "href": "/company/" },
+    { "label": "お問い合わせ", "en": "CONTACT", "href": "/contact/" },
+    { "label": "求人情報", "en": "RECRUIT", "href": "/recruit/" }
+  ],
+  "ctaContact": {
+    "eyebrow": "CONTACT",
+    "title": "関東の山留工事はウエダ技建にお任せください",
+    "description": "構造計算・お見積り・現場調査のご相談はお電話またはお問い合わせフォームより承っております。"
+  },
+  "ctaRecruit": {
+    "eyebrow": "RECRUIT",
+    "title": "山留工事で日本の未来を一緒に作りませんか？",
+    "description": "研修制度・資格取得支援制度が充実しており、未経験の方も経験者の方も安心して活躍できる環境です。"
+  }
+}
