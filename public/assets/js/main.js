@@ -75,7 +75,67 @@
     });
   }
 
-  // 3. Result Area Filter
+  // 3. Dynamic Photo Slider
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+    const track = slider.querySelector("[data-slider-track]");
+    const slides = slider.querySelectorAll("[data-slide]");
+    const prevBtn = slider.querySelector("[data-slider-prev]");
+    const nextBtn = slider.querySelector("[data-slider-next]");
+    const dots = slider.querySelectorAll("[data-slider-dot]");
+
+    if (!track || slides.length <= 1) return;
+
+    let current = 0;
+    let isPaused = false;
+    let touchStartX = 0;
+    const intervalMs = Math.max(2000, Number(slider.dataset.interval) || 4000);
+
+    const goTo = (nextIndex) => {
+      current = (nextIndex + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((dot, idx) => {
+        const active = idx === current;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", String(active));
+      });
+    };
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = Number(dot.dataset.sliderDot);
+        if (!Number.isNaN(target)) goTo(target);
+      });
+    });
+
+    slider.addEventListener("mouseenter", () => { isPaused = true; });
+    slider.addEventListener("mouseleave", () => { isPaused = false; });
+    slider.addEventListener("focusin", () => { isPaused = true; });
+    slider.addEventListener("focusout", () => { isPaused = false; });
+
+    slider.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? 0;
+    }, { passive: true });
+
+    slider.addEventListener("touchend", (e) => {
+      const endX = e.changedTouches[0]?.clientX ?? 0;
+      const diff = touchStartX - endX;
+      if (Math.abs(diff) > 40) {
+        goTo(diff > 0 ? current + 1 : current - 1);
+      }
+    }, { passive: true });
+
+    if (!prefersReducedMotion) {
+      window.setInterval(() => {
+        if (!isPaused) goTo(current + 1);
+      }, intervalMs);
+    }
+  });
+
+  // 4. Result Area Filter
   const filterButtons = document.querySelectorAll("[data-filter]");
   const resultCards = document.querySelectorAll(".result-card");
   if (filterButtons.length && resultCards.length) {
@@ -94,7 +154,7 @@
     });
   }
 
-  // 4. Contact Form Confirmation & Unconfigured Guard
+  // 5. Contact Form Confirmation & Unconfigured Guard
   const contactForm = document.querySelector("[data-contact-form]");
   if (contactForm) {
     const inputStep = contactForm.querySelector("[data-form-input]");
