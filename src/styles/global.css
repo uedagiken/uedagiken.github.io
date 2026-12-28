@@ -615,6 +615,62 @@ a:hover {
   margin-top: 24px;
 }
 
+/* Google Map Embed Card */
+.map-embed-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-primary-light);
+}
+
+.map-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-embed-caption {
+  padding: 16px 20px;
+  border-top: 1px solid var(--color-border-light);
+  font-size: 0.9375rem;
+}
+
+.map-embed-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.map-embed-address {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.company-profile-split {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .company-profile-split {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 36px;
+  }
+}
+
 /* Page Hero & Breadcrumb (Subpages) */
 .page-hero {
   position: relative;
@@ -873,7 +929,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 8px;
   padding: 6px 12px;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -893,7 +949,7 @@ a:hover {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 10px;
 }
 
