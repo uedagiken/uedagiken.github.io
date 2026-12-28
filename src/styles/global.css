@@ -212,14 +212,29 @@ a:hover {
 
 .site-logo {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
   color: var(--color-primary);
   flex-shrink: 0;
 }
 
+.site-logo-img {
+  width: clamp(36px, 4vw, 42px);
+  height: clamp(36px, 4vw, 42px);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .site-logo-main {
-  font-size: 1.25rem;
+  font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1.2;
