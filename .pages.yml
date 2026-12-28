@@ -17,7 +17,7 @@ content:
     type: file
     path: src/data/site.json
     fields:
-    - name: heroBgImage
+      - name: heroBgImage
         label: ヘッダー背景写真（全ページの紺色部分を写真に変更）
         type: image
         options: { path: public/assets/images/common }
