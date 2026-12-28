@@ -13,6 +13,21 @@ const featured = allResults.filter((item) => item.data.featured);
 const displayResults = (featured.length > 0 ? featured : allResults).slice(0, 3);
 const mainMethods = business.methods.slice(0, 3);
 
+type AboutExtras = {
+  slides?: string[];
+  slideInterval?: number;
+};
+const aboutExtras = home.about as typeof home.about & AboutExtras;
+const rawAboutSlides = [
+  home.about.image,
+  ...(Array.isArray(aboutExtras.slides) ? aboutExtras.slides : [])
+].filter((src): src is string => Boolean(src && src.trim().length > 0));
+const aboutSlides = Array.from(new Set(rawAboutSlides));
+const slideIntervalSec =
+  typeof aboutExtras.slideInterval === "number" && aboutExtras.slideInterval >= 2
+    ? aboutExtras.slideInterval
+    : 4;
+
 const cleanAddressForMap = (addr: string): string =>
   addr
     .replace(/〒\d{3}-\d{4}\s*/, "")
@@ -86,19 +101,75 @@ const structuredData = {
     </div>
   </section>
 
-  <!-- About & What is Yamadome -->
+  <!-- About & What is Yamadome (with Dynamic Photo Slider) -->
   <section class="section">
     <div class="container">
       <div class="feature-split">
-        <div class="feature-media">
-          <img
-            src={home.about.image}
-            alt={home.about.imageAlt}
-            width="720"
-            height="540"
-            loading="lazy"
+        {aboutSlides.length > 1 ? (
+          <div
+            class="media-slider"
+            data-slider
+            data-interval={String(slideIntervalSec * 1000)}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={`${home.about.title} 写真スライダー`}
           >
-        </div>
+            <div class="media-slider-viewport">
+              <div class="media-slider-track" data-slider-track>
+                {aboutSlides.map((src, index) => (
+                  <div class="media-slide" data-slide>
+                    <img
+                      src={src}
+                      alt={`${home.about.imageAlt || home.about.title}（${index + 1}/${aboutSlides.length}）`}
+                      width="720"
+                      height="540"
+                      loading={index === 0 ? "eager" : "lazy"}
+                    >
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                class="slider-btn slider-btn--prev"
+                data-slider-prev
+                aria-label="前の写真へ"
+              >
+                &#10094;
+              </button>
+              <button
+                type="button"
+                class="slider-btn slider-btn--next"
+                data-slider-next
+                aria-label="次の写真へ"
+              >
+                &#10095;
+              </button>
+            </div>
+
+            <div class="slider-dots" role="tablist" aria-label="写真の切り替え">
+              {aboutSlides.map((_, index) => (
+                <button
+                  type="button"
+                  class={`slider-dot${index === 0 ? " is-active" : ""}`}
+                  data-slider-dot={String(index)}
+                  aria-label={`${index + 1}枚目の写真を表示`}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                ></button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="feature-media">
+            <img
+              src={aboutSlides[0] || home.about.image}
+              alt={home.about.imageAlt}
+              width="720"
+              height="540"
+              loading="lazy"
+            >
+          </div>
+        )}
 
         <div>
           <span class="section-en">{home.about.en}</span>
