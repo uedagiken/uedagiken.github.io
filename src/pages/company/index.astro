@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import company from "../../data/company.json";
+
+const hqAddressText = company.profile.hqAddress || "〒262-0019 千葉県千葉市花見川区朝日ヶ丘4-12-1 コープ野村新検見川1-210";
+const hqMapQuery = hqAddressText
+  .replace(/〒\d{3}-\d{4}\s*/, "")
+  .replace(/(コープ野村新検見川).*$/, "$1");
+const hqEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(hqMapQuery)}&hl=ja&z=16&output=embed`;
 ---
 
 <BaseLayout
@@ -26,7 +32,7 @@ import company from "../../data/company.json";
     </div>
   </nav>
 
-  <!-- Profile Table -->
+  <!-- Profile Table + Location Map -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -34,75 +40,98 @@ import company from "../../data/company.json";
         <h2 class="section-title">{company.sectionTitle}</h2>
       </div>
 
-      <table class="data-table">
-        <tbody>
-          <tr><th scope="row">会社名</th><td>{company.profile.companyName}</td></tr>
-          <tr><th scope="row">代表</th><td>{company.profile.representative}</td></tr>
-          <tr><th scope="row">設立</th><td>{company.profile.established}</td></tr>
-          <tr><th scope="row">資本金</th><td>{company.profile.capital}</td></tr>
-          <tr>
-            <th scope="row">所在地（本社）</th>
-            <td>
-              {company.profile.hqAddress}<br>
-              {company.profile.hqMapUrl && (
-                <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
-                  Google Mapで見る（新しいタブで開きます）
-                </a>
-              )}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">第1資材置場</th>
-            <td>
-              {company.profile.yard1Address}<br>
-              {company.profile.yard1MapUrl && (
-                <a class="map-link-btn" href={company.profile.yard1MapUrl} target="_blank" rel="noopener noreferrer">
-                  Google Mapで見る（新しいタブで開きます）
-                </a>
-              )}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">第2資材置場</th>
-            <td>
-              {company.profile.yard2Address}<br>
-              {company.profile.yard2MapUrl && (
-                <a class="map-link-btn" href={company.profile.yard2MapUrl} target="_blank" rel="noopener noreferrer">
-                  Google Mapで見る（新しいタブで開きます）
-                </a>
-              )}
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">TEL</th>
-            <td><a href={`tel:${company.profile.tel.replace(/-/g, "")}`}>{company.profile.tel}</a></td>
-          </tr>
-          <tr><th scope="row">FAX</th><td>{company.profile.fax}</td></tr>
-          <tr>
-            <th scope="row">事業内容</th>
-            <td>
-              {company.profile.businessLines.map((line, i) => (
-                <>
-                  {i > 0 && <br>}
-                  {line}
-                </>
-              ))}
-            </td>
-          </tr>
-          <tr><th scope="row">許可証</th><td>{company.profile.license}</td></tr>
-          <tr>
-            <th scope="row">保有資格</th>
-            <td>
-              <ul class="qual-list">
-                {company.qualifications.map((qual) => (
-                  <li class="qual-item">{qual}</li>
+      <div class="company-profile-split">
+        <table class="data-table">
+          <tbody>
+            <tr><th scope="row">会社名</th><td>{company.profile.companyName}</td></tr>
+            <tr><th scope="row">代表</th><td>{company.profile.representative}</td></tr>
+            <tr><th scope="row">設立</th><td>{company.profile.established}</td></tr>
+            <tr><th scope="row">資本金</th><td>{company.profile.capital}</td></tr>
+            <tr>
+              <th scope="row">所在地（本社）</th>
+              <td>
+                {company.profile.hqAddress}<br>
+                {company.profile.hqMapUrl && (
+                  <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
+                    Google Mapで見る（新しいタブで開きます）
+                  </a>
+                )}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">第1資材置場</th>
+              <td>
+                {company.profile.yard1Address}<br>
+                {company.profile.yard1MapUrl && (
+                  <a class="map-link-btn" href={company.profile.yard1MapUrl} target="_blank" rel="noopener noreferrer">
+                    Google Mapで見る（新しいタブで開きます）
+                  </a>
+                )}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">第2資材置場</th>
+              <td>
+                {company.profile.yard2Address}<br>
+                {company.profile.yard2MapUrl && (
+                  <a class="map-link-btn" href={company.profile.yard2MapUrl} target="_blank" rel="noopener noreferrer">
+                    Google Mapで見る（新しいタブで開きます）
+                  </a>
+                )}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">TEL</th>
+              <td><a href={`tel:${company.profile.tel.replace(/-/g, "")}`}>{company.profile.tel}</a></td>
+            </tr>
+            <tr><th scope="row">FAX</th><td>{company.profile.fax}</td></tr>
+            <tr>
+              <th scope="row">事業内容</th>
+              <td>
+                {company.profile.businessLines.map((line, i) => (
+                  <>
+                    {i > 0 && <br>}
+                    {line}
+                  </>
                 ))}
-              </ul>
-            </td>
-          </tr>
-          <tr><th scope="row">従業員数</th><td>{company.profile.employees}</td></tr>
-        </tbody>
-      </table>
+              </td>
+            </tr>
+            <tr><th scope="row">許可証</th><td>{company.profile.license}</td></tr>
+            <tr>
+              <th scope="row">保有資格</th>
+              <td>
+                <ul class="qual-list">
+                  {company.qualifications.map((qual) => (
+                    <li class="qual-item">{qual}</li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+            <tr><th scope="row">従業員数</th><td>{company.profile.employees}</td></tr>
+          </tbody>
+        </table>
+
+        <aside class="map-embed-card" aria-label="所在地地図">
+          <div class="map-embed-frame">
+            <iframe
+              title={`${company.profile.companyName} 所在地マップ（${hqAddressText}）`}
+              src={hqEmbedUrl}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="map-embed-caption">
+            <p class="map-embed-title">所在地アクセスマップ（本社）</p>
+            <p class="map-embed-address">{hqAddressText}</p>
+            {company.profile.hqMapUrl && (
+              <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
+                Google Mapで開く（新しいタブ）
+              </a>
+            )}
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
