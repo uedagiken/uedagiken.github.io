@@ -19,6 +19,7 @@ content:
     fields:
       - name: heroBgImage
         label: ヘッダー背景写真（全ページの紺色部分を写真に変更）
+        description: "【推奨解像度】1920 × 800 px〜1920 × 1080 px（横長ワイド／最小幅 1280 px以上・JPG/WebP）｜全ページの背景帯に自動反映されます"
         type: image
         options: { path: public/assets/images/common }
       - { name: companyName, label: 会社名, type: string, required: true }
@@ -77,6 +78,7 @@ content:
           - { name: secondaryBtnLabel, label: ボタン2文言, type: string }
           - name: image
             label: メイン写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
             type: image
             options: { path: public/assets/images/top }
           - { name: imageAlt, label: メイン写真の代替テキスト, type: string }
@@ -91,6 +93,7 @@ content:
           - { name: boxBody, label: 囲み枠の本文, type: text }
           - name: image
             label: 写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
             type: image
             options: { path: public/assets/images/top }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
@@ -136,6 +139,7 @@ content:
           - { name: title, label: 見出し, type: string }
           - name: image
             label: 会社・資材置場写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
             type: image
             options: { path: public/assets/images/common }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
@@ -168,6 +172,7 @@ content:
           - { name: boxBody, label: 強調枠本文, type: text }
           - name: image
             label: 写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
             type: image
             options: { path: public/assets/images/business }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
@@ -189,6 +194,7 @@ content:
           - { name: feature, label: 特徴, type: text }
           - name: image
             label: 工法写真・図解
+            description: "【推奨解像度】1200 × 900 px（横長 4:3 または 16:10／最小 800 × 600 px・JPG/WebP）｜トップページにも連動します"
             type: image
             options: { path: public/assets/images/business }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
@@ -239,6 +245,7 @@ content:
           - { name: description, label: 説明文, type: text }
           - name: image
             label: 写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
             type: image
             options: { path: public/assets/images/strong }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
@@ -283,10 +290,12 @@ content:
       - { name: order, label: 表示順（小さい数字ほど上）, type: number, default: 100 }
       - name: mainImage
         label: メイン写真
+        description: "【推奨解像度】1280 × 800 px（横長 16:10／4:3 の 1200 × 900 px も可／最小 800 × 500 px）｜クリック拡大表示対応"
         type: image
         options: { path: public/assets/images/result }
       - name: gallery
         label: 追加サブ写真（複数枚選択・アップロード可）
+        description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）｜クリック拡大表示対応"
         type: image
         options:
           multiple: true
@@ -367,6 +376,7 @@ content:
               - { name: title, label: タイトル, type: string }
               - name: image
                 label: 工程写真
+                description: "【推奨解像度】1280 × 800 px（横長 16:10／4:3 の 1200 × 900 px も可／最小 800 × 500 px）"
                 type: image
                 options: { path: public/assets/images/company }
               - { name: imageAlt, label: 写真の代替テキスト, type: string }
@@ -446,6 +456,7 @@ content:
             list: true
           - name: image
             label: 採用イメージ写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
             type: image
             options: { path: public/assets/images/recruit }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
