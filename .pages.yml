@@ -27,6 +27,30 @@ content:
         description: "【推奨解像度】1920 × 800 px〜1920 × 1080 px（横長ワイド／最小幅 1280 px以上・JPG/WebP）｜全ページの背景帯に自動反映されます"
         type: image
         options: { path: public/assets/images/common }
+      - name: heroBgOpacity
+        label: ヘッダー背景写真の不透明度（0〜100%）
+        description: "100＝写真そのまま／数値を下げるほど後ろの紺色が透けます（0〜100の半角数字で入力・初期値100）"
+        type: number
+        default: 100
+        options: { min: 0, max: 100 }
+      - name: heroOverlayOpacity
+        label: トップページ背景の暗めフィルター濃さ（0〜100%）
+        description: "写真の上にかぶせる暗さの濃さです。0＝フィルター無し（写真のまま）／45＝標準／70＝文字くっきり（0〜100・初期値45）"
+        type: number
+        default: 45
+        options: { min: 0, max: 100 }
+      - name: pageHeroOverlayOpacity
+        label: 下層ページ背景の暗めフィルター濃さ（0〜100%）
+        description: "事業内容・会社概要・お問い合わせ等の上部背景にかぶせる暗さの濃さです。0＝写真のまま（0〜100・初期値35）"
+        type: number
+        default: 35
+        options: { min: 0, max: 100 }
+      - name: heroMediaOpacity
+        label: トップページ右枠写真の不透明度（0〜100%）
+        description: "トップページ右側の写真枠の濃さです（0〜100・初期値100）"
+        type: number
+        default: 100
+        options: { min: 0, max: 100 }
       - { name: companyName, label: 会社名, type: string, required: true }
       - { name: tagline, label: 会社キャッチコピー（ロゴ下）, type: string, required: true }
       - { name: headerTagline, label: ヘッダー最上部の帯文言, type: string }
