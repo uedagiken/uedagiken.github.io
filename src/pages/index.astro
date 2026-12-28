@@ -13,6 +13,12 @@ const featured = allResults.filter((item) => item.data.featured);
 const displayResults = (featured.length > 0 ? featured : allResults).slice(0, 3);
 const mainMethods = business.methods.slice(0, 3);
 
+const hqAddressText = company.profile.hqAddress || "〒262-0019 千葉県千葉市花見川区朝日ヶ丘4-12-1 コープ野村新検見川1-210";
+const hqMapQuery = hqAddressText
+  .replace(/〒\d{3}-\d{4}\s*/, "")
+  .replace(/(コープ野村新検見川).*$/, "$1");
+const hqEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(hqMapQuery)}&hl=ja&z=16&output=embed`;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -195,7 +201,7 @@ const structuredData = {
     </div>
   </section>
 
-  <!-- Company Digest -->
+  <!-- Company Digest with Map -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -204,14 +210,25 @@ const structuredData = {
       </div>
 
       <div class="feature-split">
-        <div class="feature-media">
-          <img
-            src={home.companySection.image}
-            alt={home.companySection.imageAlt}
-            width="720"
-            height="540"
-            loading="lazy"
-          >
+        <div class="map-embed-card">
+          <div class="map-embed-frame">
+            <iframe
+              title={`${site.companyName} 所在地マップ（${hqAddressText}）`}
+              src={hqEmbedUrl}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="map-embed-caption">
+            <p class="map-embed-title">所在地アクセスマップ</p>
+            <p class="map-embed-address">{hqAddressText}</p>
+            {company.profile.hqMapUrl && (
+              <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
+                Google Mapで開く（新しいタブ）
+              </a>
+            )}
+          </div>
         </div>
 
         <div>
