@@ -2,11 +2,28 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import company from "../../data/company.json";
 
+const cleanAddressForMap = (addr: string): string =>
+  addr
+    .replace(/〒\d{3}-\d{4}\s*/, "")
+    .replace(/(コープ野村新検見川).*$/, "$1")
+    .trim();
+
+const toSafeMapUrl = (rawUrl: string | undefined, addr: string): string => {
+  const query = cleanAddressForMap(addr);
+  const officialUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  if (!rawUrl || rawUrl.includes("goo.gl/maps")) {
+    return officialUrl;
+  }
+  return rawUrl;
+};
+
 const hqAddressText = company.profile.hqAddress || "〒262-0019 千葉県千葉市花見川区朝日ヶ丘4-12-1 コープ野村新検見川1-210";
-const hqMapQuery = hqAddressText
-  .replace(/〒\d{3}-\d{4}\s*/, "")
-  .replace(/(コープ野村新検見川).*$/, "$1");
+const hqMapQuery = cleanAddressForMap(hqAddressText);
 const hqEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(hqMapQuery)}&hl=ja&z=16&output=embed`;
+
+const hqOpenUrl = toSafeMapUrl(company.profile.hqMapUrl, hqAddressText);
+const yard1OpenUrl = toSafeMapUrl(company.profile.yard1MapUrl, company.profile.yard1Address);
+const yard2OpenUrl = toSafeMapUrl(company.profile.yard2MapUrl, company.profile.yard2Address);
 ---
 
 <BaseLayout
@@ -51,33 +68,27 @@ const hqEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(hqMapQue
               <th scope="row">所在地（本社）</th>
               <td>
                 {company.profile.hqAddress}<br>
-                {company.profile.hqMapUrl && (
-                  <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
-                    Google Mapで見る（新しいタブで開きます）
-                  </a>
-                )}
+                <a class="map-link-btn" href={hqOpenUrl} target="_blank" rel="noopener noreferrer">
+                  Google Mapで見る（新しいタブで開きます）
+                </a>
               </td>
             </tr>
             <tr>
               <th scope="row">第1資材置場</th>
               <td>
                 {company.profile.yard1Address}<br>
-                {company.profile.yard1MapUrl && (
-                  <a class="map-link-btn" href={company.profile.yard1MapUrl} target="_blank" rel="noopener noreferrer">
-                    Google Mapで見る（新しいタブで開きます）
-                  </a>
-                )}
+                <a class="map-link-btn" href={yard1OpenUrl} target="_blank" rel="noopener noreferrer">
+                  Google Mapで見る（新しいタブで開きます）
+                </a>
               </td>
             </tr>
             <tr>
               <th scope="row">第2資材置場</th>
               <td>
                 {company.profile.yard2Address}<br>
-                {company.profile.yard2MapUrl && (
-                  <a class="map-link-btn" href={company.profile.yard2MapUrl} target="_blank" rel="noopener noreferrer">
-                    Google Mapで見る（新しいタブで開きます）
-                  </a>
-                )}
+                <a class="map-link-btn" href={yard2OpenUrl} target="_blank" rel="noopener noreferrer">
+                  Google Mapで見る（新しいタブで開きます）
+                </a>
               </td>
             </tr>
             <tr>
@@ -124,11 +135,9 @@ const hqEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(hqMapQue
           <div class="map-embed-caption">
             <p class="map-embed-title">所在地アクセスマップ（本社）</p>
             <p class="map-embed-address">{hqAddressText}</p>
-            {company.profile.hqMapUrl && (
-              <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
-                Google Mapで開く（新しいタブ）
-              </a>
-            )}
+            <a class="map-link-btn" href={hqOpenUrl} target="_blank" rel="noopener noreferrer">
+              Google Mapで開く（新しいタブ）
+            </a>
           </div>
         </aside>
       </div>
