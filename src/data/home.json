@@ -18,7 +18,15 @@
     "body": "平成3年の設立以来、千葉県千葉市を拠点に関東一円の山留工事（仮設土留工事）を手掛けてまいりました。現場ごとの地質・周辺環境・搬入条件を見極め、構造計算から施工図作成、資材手配、施工管理まで自社一貫で責任を持って対応いたします。",
     "boxTitle": "山留工事（やまどめこうじ）とは？",
     "boxBody": "建築物の基礎や地下室をつくる際に地面を掘削するとき、周囲の土砂が崩れたり地下水が湧き出たりしないよう、「山留壁」や「支保工」を設けて土をせき止める、建設工事に欠かせない重要な仮設工事です。",
-    "image": "/assets/images/top/logo.png",
+    "image": "/assets/images/top/s-01-kocs.jpg",
+    "slides": [
+      "/assets/images/top/04-kocs.jpg",
+      "/assets/images/top/s-01-kocs.jpg",
+      "/assets/images/top/s-02-kocs.jpg",
+      "/assets/images/top/06.jpg",
+      "/assets/images/top/01-2.jpg"
+    ],
+    "slideInterval": 2,
     "imageAlt": "山留工事の施工状況"
   },
   "strengths": {
