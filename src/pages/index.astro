@@ -13,11 +13,25 @@ const featured = allResults.filter((item) => item.data.featured);
 const displayResults = (featured.length > 0 ? featured : allResults).slice(0, 3);
 const mainMethods = business.methods.slice(0, 3);
 
+const cleanAddressForMap = (addr: string): string =>
+  addr
+    .replace(/〒\d{3}-\d{4}\s*/, "")
+    .replace(/(コープ野村新検見川).*$/, "$1")
+    .trim();
+
+const toSafeMapUrl = (rawUrl: string | undefined, addr: string): string => {
+  const query = cleanAddressForMap(addr);
+  const officialUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  if (!rawUrl || rawUrl.includes("goo.gl/maps")) {
+    return officialUrl;
+  }
+  return rawUrl;
+};
+
 const hqAddressText = company.profile.hqAddress || "〒262-0019 千葉県千葉市花見川区朝日ヶ丘4-12-1 コープ野村新検見川1-210";
-const hqMapQuery = hqAddressText
-  .replace(/〒\d{3}-\d{4}\s*/, "")
-  .replace(/(コープ野村新検見川).*$/, "$1");
+const hqMapQuery = cleanAddressForMap(hqAddressText);
 const hqEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(hqMapQuery)}&hl=ja&z=16&output=embed`;
+const hqOpenUrl = toSafeMapUrl(company.profile.hqMapUrl, hqAddressText);
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -223,11 +237,9 @@ const structuredData = {
           <div class="map-embed-caption">
             <p class="map-embed-title">所在地アクセスマップ</p>
             <p class="map-embed-address">{hqAddressText}</p>
-            {company.profile.hqMapUrl && (
-              <a class="map-link-btn" href={company.profile.hqMapUrl} target="_blank" rel="noopener noreferrer">
-                Google Mapで開く（新しいタブ）
-              </a>
-            )}
+            <a class="map-link-btn" href={hqOpenUrl} target="_blank" rel="noopener noreferrer">
+              Google Mapで開く（新しいタブ）
+            </a>
           </div>
         </div>
 
