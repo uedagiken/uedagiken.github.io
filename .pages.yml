@@ -17,6 +17,11 @@ content:
     type: file
     path: src/data/site.json
     fields:
+      - name: logoImage
+        label: 会社ロゴ画像（PNG・会社名の左横に正方形で表示）
+        description: "【推奨解像度】200 × 200 px〜512 × 512 px（正方形 1:1・背景透過PNG推奨）｜会社名の左横に正方形で表示されます"
+        type: image
+        options: { path: public/assets/images/common }
       - name: heroBgImage
         label: ヘッダー背景写真（全ページの紺色部分を写真に変更）
         description: "【推奨解像度】1920 × 800 px〜1920 × 1080 px（横長ワイド／最小幅 1280 px以上・JPG/WebP）｜全ページの背景帯に自動反映されます"
