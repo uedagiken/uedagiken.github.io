@@ -17,6 +17,10 @@ content:
     type: file
     path: src/data/site.json
     fields:
+    - name: heroBgImage
+        label: ヘッダー背景写真（全ページの紺色部分を写真に変更）
+        type: image
+        options: { path: public/assets/images/common }
       - { name: companyName, label: 会社名, type: string, required: true }
       - { name: tagline, label: 会社キャッチコピー（ロゴ下）, type: string, required: true }
       - { name: headerTagline, label: ヘッダー最上部の帯文言, type: string }
