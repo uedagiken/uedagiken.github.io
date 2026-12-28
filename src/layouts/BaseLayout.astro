@@ -25,6 +25,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+const logoImage = (site as { logoImage?: string }).logoImage || "";
 const rawHeroBg = (site as { heroBgImage?: string }).heroBgImage || "";
 const safeHeroBg = rawHeroBg.replace(/["'()\\]/g, "");
 const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefined;
@@ -65,8 +66,20 @@ const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefi
 
     <div class="container header-main">
       <a class="site-logo" href="/" aria-label={`${site.companyName} トップページ`}>
-        <span class="site-logo-main">{site.companyName}</span>
-        <span class="site-logo-sub">{site.tagline}</span>
+        {logoImage && (
+          <img
+            class="site-logo-img"
+            src={logoImage}
+            alt=""
+            width="42"
+            height="42"
+            decoding="async"
+          />
+        )}
+        <span class="site-logo-text">
+          <span class="site-logo-main">{site.companyName}</span>
+          <span class="site-logo-sub">{site.tagline}</span>
+        </span>
       </a>
 
       <nav class="desktop-nav" aria-label="メインメニュー">
