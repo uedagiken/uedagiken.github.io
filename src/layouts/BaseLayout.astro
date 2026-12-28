@@ -25,10 +25,11 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
----
 const rawHeroBg = (site as { heroBgImage?: string }).heroBgImage || "";
 const safeHeroBg = rawHeroBg.replace(/["'()\\]/g, "");
 const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefined;
+---
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -226,5 +227,5 @@ const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefi
   )}
 
   <script src="/assets/js/main.js" defer></script>
-<body style={bodyStyle}>
+</body>
 </html>
