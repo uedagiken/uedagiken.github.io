@@ -24,11 +24,34 @@ const {
   showCtaBand = true
 } = Astro.props;
 
+type SiteExtras = {
+  logoImage?: string;
+  heroBgImage?: string;
+  heroBgOpacity?: number;
+  heroOverlayOpacity?: number;
+  pageHeroOverlayOpacity?: number;
+  heroMediaOpacity?: number;
+};
+
+const siteExtras = site as SiteExtras;
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
-const logoImage = (site as { logoImage?: string }).logoImage || "";
-const rawHeroBg = (site as { heroBgImage?: string }).heroBgImage || "";
+const logoImage = siteExtras.logoImage || "";
+const rawHeroBg = siteExtras.heroBgImage || "";
 const safeHeroBg = rawHeroBg.replace(/["'()\\]/g, "");
-const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefined;
+
+const toAlpha = (val: unknown, fallback: number): string => {
+  const num = typeof val === "number" && !Number.isNaN(val) ? val : fallback;
+  const clamped = Math.min(100, Math.max(0, num));
+  return (clamped / 100).toFixed(2);
+};
+
+const styleVars = [
+  safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}")` : "",
+  `--hero-bg-opacity: ${toAlpha(siteExtras.heroBgOpacity, 100)}`,
+  `--hero-overlay-opacity: ${toAlpha(siteExtras.heroOverlayOpacity, 45)}`,
+  `--page-hero-overlay-opacity: ${toAlpha(siteExtras.pageHeroOverlayOpacity, 35)}`,
+  `--hero-media-opacity: ${toAlpha(siteExtras.heroMediaOpacity, 100)}`
+].filter(Boolean).join("; ");
 ---
 
 <!DOCTYPE html>
@@ -52,7 +75,7 @@ const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefi
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   )}
 </head>
-<body style={bodyStyle}>
+<body style={styleVars}>
   <a class="skip-link" href="#main-content">本文へ移動</a>
 
   <!-- Header -->
