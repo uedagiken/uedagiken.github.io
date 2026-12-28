@@ -1,5 +1,5 @@
 {
-  "companyName": "有限会社ウエダ技建",
+  "companyName": "ウエダ技建",
   "tagline": "日本の基礎を支える山留工事技術",
   "headerTagline": "関東の山留工事はおまかせください｜構造計算・図面・施工管理",
   "serviceArea": "対応エリア：東京都・千葉県を中心に関東一円",
@@ -11,12 +11,36 @@
   "license": "千葉県知事許可 第042646号",
   "copyright": "© 有限会社ウエダ技建 All Rights Reserved.",
   "nav": [
-    { "label": "事業内容", "en": "BUSINESS", "href": "/business/" },
-    { "label": "当社の強み", "en": "STRONG", "href": "/strong/" },
-    { "label": "工事実績", "en": "RESULT", "href": "/result/" },
-    { "label": "会社概要", "en": "COMPANY", "href": "/company/" },
-    { "label": "お問い合わせ", "en": "CONTACT", "href": "/contact/" },
-    { "label": "求人情報", "en": "RECRUIT", "href": "/recruit/" }
+    {
+      "label": "事業内容",
+      "en": "BUSINESS",
+      "href": "/business/"
+    },
+    {
+      "label": "当社の強み",
+      "en": "STRONG",
+      "href": "/strong/"
+    },
+    {
+      "label": "工事実績",
+      "en": "RESULT",
+      "href": "/result/"
+    },
+    {
+      "label": "会社概要",
+      "en": "COMPANY",
+      "href": "/company/"
+    },
+    {
+      "label": "お問い合わせ",
+      "en": "CONTACT",
+      "href": "/contact/"
+    },
+    {
+      "label": "求人情報",
+      "en": "RECRUIT",
+      "href": "/recruit/"
+    }
   ],
   "ctaContact": {
     "eyebrow": "CONTACT",
