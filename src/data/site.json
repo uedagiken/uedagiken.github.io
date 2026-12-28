@@ -1,6 +1,10 @@
 {
   "logoImage": "/assets/images/common/01.png",
   "heroBgImage": "/assets/images/common/skyblue2.jpg",
+  "heroBgOpacity": 100,
+  "heroOverlayOpacity": 100,
+  "pageHeroOverlayOpacity": 100,
+  "heroMediaOpacity": 100,
   "companyName": "ウエダ技建",
   "tagline": "日本の基礎を支える山留工事技術",
   "headerTagline": "関東の山留工事はおまかせください｜構造計算・図面・施工管理",
