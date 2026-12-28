@@ -26,7 +26,9 @@ const {
 
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
 ---
-
+const rawHeroBg = (site as { heroBgImage?: string }).heroBgImage || "";
+const safeHeroBg = rawHeroBg.replace(/["'()\\]/g, "");
+const bodyStyle = safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}");` : undefined;
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -48,7 +50,7 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   )}
 </head>
-<body>
+<body style={bodyStyle}>
   <a class="skip-link" href="#main-content">本文へ移動</a>
 
   <!-- Header -->
@@ -224,5 +226,5 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
   )}
 
   <script src="/assets/js/main.js" defer></script>
-</body>
+<body style={bodyStyle}>
 </html>
