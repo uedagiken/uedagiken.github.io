@@ -121,10 +121,23 @@ content:
           - { name: boxTitle, label: 囲み枠の見出し, type: string }
           - { name: boxBody, label: 囲み枠の本文, type: text }
           - name: image
-            label: 写真
-            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）"
+            label: 1枚目の写真
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）｜スライダーの1枚目として表示されます"
             type: image
             options: { path: public/assets/images/top }
+          - name: slides
+            label: スライド用追加写真（2枚目以降・複数選択可）
+            description: "【推奨解像度】1200 × 900 px（横長 4:3／最小 800 × 600 px・JPG/WebP）｜写真を追加すると自動でスライド切り替えになります"
+            type: image
+            options:
+              multiple: true
+              path: public/assets/images/top
+          - name: slideInterval
+            label: スライド切り替え秒数（2〜15秒）
+            description: "複数枚の写真を設定したときに自動で切り替わる秒数です（初期値：4秒）"
+            type: number
+            default: 4
+            options: { min: 2, max: 15 }
           - { name: imageAlt, label: 写真の代替テキスト, type: string }
       - name: strengths
         label: 選ばれる3つの強み（概要）
