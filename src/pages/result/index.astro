@@ -60,6 +60,8 @@ const chibaSaitamaCount = results.filter((r) => r.data.area === "chiba-saitama")
         </button>
       </div>
 
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+
       <!-- Result Cards -->
       <div class="grid grid-3" id="result-grid">
         {await Promise.all(results.map(async (item, index) => {
@@ -81,6 +83,7 @@ const chibaSaitamaCount = results.filter((r) => r.data.area === "chiba-saitama")
                       width="640"
                       height="400"
                       loading={index < 3 ? "eager" : "lazy"}
+                      decoding="async"
                     >
                     <span class="result-photo-hint">拡大</span>
                   </a>
@@ -104,7 +107,7 @@ const chibaSaitamaCount = results.filter((r) => r.data.area === "chiba-saitama")
                 </dl>
 
                 {hasBody && (
-                  <div style="margin-top: 10px; font-size: 0.875rem; color: var(--color-text-muted);">
+                  <div class="result-body-note">
                     <Content />
                   </div>
                 )}
@@ -124,6 +127,7 @@ const chibaSaitamaCount = results.filter((r) => r.data.area === "chiba-saitama")
                           width="160"
                           height="120"
                           loading="lazy"
+                          decoding="async"
                         >
                       </a>
                     ))}
