@@ -543,13 +543,18 @@ content:
         type: file
         path: src/layouts/BaseLayout.astro
         format: code
+      - name: page_404
+        label: 404ページ（404.astro）
+        type: file
+        path: src/pages/404.astro
+        format: code
       - name: robots_txt
         label: robots.txt
         type: file
         path: public/robots.txt
         format: code
-      - name: sitemap_xml
-        label: sitemap.xml
+      - name: security_txt
+        label: security.txt
         type: file
-        path: public/sitemap.xml
+        path: public/.well-known/security.txt
         format: code
