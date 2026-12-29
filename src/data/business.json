@@ -28,7 +28,7 @@
       "title": "親杭横矢板工法",
       "description": "掘削ラインに沿って一定の間隔でH形鋼（親杭）を地中に建て込み、掘削の進行に合わせて親杭と親杭の間に横矢板（木矢板など）を順次落とし込んで土留め壁をつくる工法です。",
       "feature": "経済性に優れ、地下水位が低い現場や自立しやすい地盤において最も広く採用される代表的な山留工法です。",
-      "image": "/assets/images/business/oyakui.jpg",
+      "image": "/assets/images/business/08.jpg",
       "imageAlt": "親杭横矢板工法の施工イメージ"
     },
     {
@@ -36,7 +36,7 @@
       "title": "シートパイル圧入工法",
       "description": "継ぎ手を持つ鋼矢板（シートパイル）を連続して地中に圧入・打設し、隣り合う矢板同士をかみ合わせることで連続した山留壁を構築する工法です。",
       "feature": "高い止水性があり、地下水位が高い現場や軟弱地盤での掘削に適しています。圧入機を用いることで近隣への振動・騒音を抑えた施工が可能です。",
-      "image": "/assets/images/business/sheetpile.jpg",
+      "image": "/assets/images/business/sheet-pile-m7bi.jpg",
       "imageAlt": "シートパイル圧入工法の施工イメージ"
     },
     {
