@@ -45,19 +45,19 @@
       {
         "badge": "工程 01",
         "title": "整備工程 1",
-        "image": "/assets/images/company/flow_01.jpg",
+        "image": "/assets/images/company/01.jpg",
         "imageAlt": "第二資材置場 完成までの工程 写真1"
       },
       {
         "badge": "工程 02",
         "title": "整備工程 2",
-        "image": "/assets/images/company/flow_02.jpg",
+        "image": "/assets/images/company/02.jpg",
         "imageAlt": "第二資材置場 完成までの工程 写真2"
       },
       {
         "badge": "工程 03",
         "title": "整備工程 3",
-        "image": "/assets/images/company/flow_03.jpg",
+        "image": "/assets/images/company/03.jpg",
         "imageAlt": "第二資材置場 完成までの工程 写真3"
       }
     ]
