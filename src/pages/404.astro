@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="ページが見つかりません｜有限会社ウエダ技建"
+  description="お探しのページが見つかりませんでした。有限会社ウエダ技建のトップページまたは各メニューより目的の情報をご覧ください。"
+  canonicalPath="/404.html"
+  currentPath="/404"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-en">404 NOT FOUND</span>
+      <h1 class="page-hero-title">お探しのページが見つかりません</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="section-header section-header--compact">
+        <span class="section-en">PAGE NOT FOUND</span>
+        <h2 class="section-title">URLが変更または削除された可能性があります</h2>
+        <p class="section-lead">
+          恐れ入りますが、URLをご確認いただくか、以下のリンクよりご希望のページへお進みください。
+        </p>
+      </div>
+
+      <div class="section-more section-more--actions">
+        <a class="btn btn-primary" href="/">トップページへ戻る</a>
+        <a class="btn btn-outline" href="/business/">事業内容</a>
+        <a class="btn btn-outline" href="/result/">工事実績</a>
+        <a class="btn btn-accent" href="/contact/">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
