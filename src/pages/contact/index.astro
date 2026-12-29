@@ -28,20 +28,20 @@ import contact from "../../data/contact.json";
   </nav>
 
   <section class="section">
-    <div class="container" style="max-width: 880px;">
+    <div class="container container--narrow">
       <!-- Phone Panel -->
       <div class="contact-tel-panel">
         <div>
-          <p style="margin: 0 0 4px; font-weight: 700; color: var(--color-primary);">{contact.telBox.title}</p>
-          <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">{contact.telBox.lead}</p>
+          <p class="contact-tel-heading">{contact.telBox.title}</p>
+          <p class="contact-tel-lead">{contact.telBox.lead}</p>
         </div>
         <div>
           <div><a class="contact-tel-big" href={`tel:${site.telHref}`}>TEL：{site.tel}</a></div>
-          <div style="font-weight: 700; color: var(--color-text-muted);">FAX：{site.fax}</div>
+          <div class="contact-fax-line">FAX：{site.fax}</div>
         </div>
       </div>
 
-      <div class="section-header" style="margin-bottom: 28px;">
+      <div class="section-header section-header--compact">
         <span class="section-en">{contact.formHeader.en}</span>
         <h2 class="section-title">{contact.formHeader.title}</h2>
         <p class="section-lead">{contact.formHeader.lead}</p>
@@ -54,7 +54,7 @@ import contact from "../../data/contact.json";
             <>
               <input type="hidden" name="access_key" value={contact.formSettings.accessKey} />
               <input type="hidden" name="subject" value={contact.formSettings.subject} />
-              <input type="checkbox" name="botcheck" style="display: none;" />
+              <input type="checkbox" name="botcheck" class="botcheck-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             </>
           )}
 
@@ -121,8 +121,8 @@ import contact from "../../data/contact.json";
 
             <!-- Privacy Policy -->
             <section class="privacy-box" aria-label={contact.privacy.title}>
-              <h3 style="margin: 0 0 8px; font-size: 1.0625rem; color: var(--color-primary);">{contact.privacy.title}</h3>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--color-text-muted);">{contact.privacy.intro}</p>
+              <h3 class="privacy-title">{contact.privacy.title}</h3>
+              <p class="privacy-intro">{contact.privacy.intro}</p>
               <ol class="privacy-list">
                 {contact.privacy.items.map((item) => (
                   <li>
@@ -144,8 +144,8 @@ import contact from "../../data/contact.json";
 
           <!-- Step 2: Confirm -->
           <div data-form-confirm hidden>
-            <h3 style="margin: 0 0 12px; color: var(--color-primary);">ご入力内容の確認</h3>
-            <p style="margin: 0 0 20px; color: var(--color-text-muted);">
+            <h3 class="confirm-title">ご入力内容の確認</h3>
+            <p class="confirm-lead">
               以下の内容でよろしければ「送信する」ボタンを押してください。修正する場合は「入力画面へ戻る」ボタンを押してください。
             </p>
 
