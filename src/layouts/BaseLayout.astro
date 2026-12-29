@@ -1,37 +1,318 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { createHash } from "node:crypto";
+import "../styles/global.css";
+import site from "../data/site.json";
+import home from "../data/home.json";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: string;
+  currentPath?: string;
+  structuredData?: Record<string, unknown>;
+  includeLightbox?: boolean;
+  showCtaBand?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "",
+  canonicalPath = "/",
+  ogType = "article",
+  currentPath = "/",
+  structuredData,
+  includeLightbox = false,
+  showCtaBand = true,
+  noindex = false
+} = Astro.props;
+
+type SiteExtras = {
+  logoImage?: string;
+  heroBgImage?: string;
+  heroBgOpacity?: number;
+  heroOverlayOpacity?: number;
+  pageHeroOverlayOpacity?: number;
+  heroMediaOpacity?: number;
+};
+
+const siteExtras = site as SiteExtras;
+const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+const logoImage = siteExtras.logoImage || "";
+const rawHeroBg = siteExtras.heroBgImage || "";
+const safeHeroBg = rawHeroBg.replace(/["'()\\]/g, "");
+
+const toAlpha = (val: unknown, fallback: number): string => {
+  const num = typeof val === "number" && !Number.isNaN(val) ? val : fallback;
+  const clamped = Math.min(100, Math.max(0, num));
+  return (clamped / 100).toFixed(2);
+};
+
+const cssLines = [
+  safeHeroBg ? `  --hero-bg-image: url("${safeHeroBg}");` : "",
+  `  --hero-bg-opacity: ${toAlpha(siteExtras.heroBgOpacity, 100)};`,
+  `  --hero-overlay-opacity: ${toAlpha(siteExtras.heroOverlayOpacity, 45)};`,
+  `  --page-hero-overlay-opacity: ${toAlpha(siteExtras.pageHeroOverlayOpacity, 35)};`,
+  `  --hero-media-opacity: ${toAlpha(siteExtras.heroMediaOpacity, 100)};`
+].filter(Boolean);
+
+const dynamicRootCss = `:root {\n${cssLines.join("\n")}\n}`;
+const dynamicCssHash = createHash("sha256").update(dynamicRootCss).digest("base64");
+Astro.csp?.insertStyleHash(`sha256-${dynamicCssHash}`);
+
+const preloadHeroMedia = currentPath === "/" && home.hero?.image ? home.hero.image : "";
+const ogImageCandidate = safeHeroBg || home.hero?.image || logoImage || "/favicon.svg";
+const ogImageUrl = new URL(ogImageCandidate, Astro.site).toString();
+
+const matchedNav = site.nav.find((item) => item.href === currentPath);
+const pageLabel = matchedNav?.label || title.split("｜")[0] || title;
+const breadcrumbJsonLd =
+  currentPath !== "/" && !noindex
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "ホーム",
+            item: new URL("/", Astro.site).toString()
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: pageLabel,
+            item: canonicalUrl
+          }
+        ]
+      }
+    : null;
 ---
 
-<BaseLayout
-  title="ページが見つかりません｜有限会社ウエダ技建"
-  description="お探しのページが見つかりませんでした。有限会社ウエダ技建のトップページまたは各メニューより目的の情報をご覧ください。"
-  canonicalPath="/404.html"
-  currentPath="/404"
-  noindex={true}
->
-  <section class="page-hero">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {logoImage && <link rel="apple-touch-icon" href={logoImage}>}
+
+  {safeHeroBg && <link rel="preload" as="image" href={safeHeroBg} fetchpriority="high">}
+  {preloadHeroMedia && preloadHeroMedia !== safeHeroBg && (
+    <link rel="preload" as="image" href={preloadHeroMedia} fetchpriority="high">
+  )}
+
+  <!-- OGP & Twitter Card -->
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={title}>
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:site_name" content={site.companyName}>
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content={ogImageUrl}>
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style is:inline set:html={dynamicRootCss} />
+
+  {structuredData && (
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  )}
+  {breadcrumbJsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  )}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <p class="header-tagline">{site.headerTagline}</p>
+        <span>{site.serviceArea}</span>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a class="site-logo" href="/" aria-label={`${site.companyName} トップページ`}>
+        {logoImage && (
+          <img
+            class="site-logo-img"
+            src={logoImage}
+            alt=""
+            width="42"
+            height="42"
+            decoding="async"
+          />
+        )}
+        <span class="site-logo-text">
+          <span class="site-logo-main">{site.companyName}</span>
+          <span class="site-logo-sub">{site.tagline}</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="メインメニュー">
+        <ul class="nav-list">
+          {site.nav.map((item) => (
+            <li>
+              <a
+                class="nav-link"
+                href={item.href}
+                aria-current={currentPath === item.href ? "page" : undefined}
+              >
+                {item.label}<small>{item.en}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="header-tel-box">
+        <span class="header-tel-label">お電話でのご相談・ご依頼</span>
+        <a class="header-tel-number" href={`tel:${site.telHref}`}>{site.tel}</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        メニュー
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true" role="dialog" aria-modal="true" aria-label="スマートフォンメニュー">
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-title">{site.companyName}</span>
+      <button type="button" class="menu-close" data-menu-close aria-label="メニューを閉じる">閉じる</button>
+    </div>
+    <nav aria-label="スマートフォンメニュー">
+      <ul class="mobile-nav-list">
+        <li>
+          <a
+            class="mobile-nav-link"
+            href="/"
+            aria-current={currentPath === "/" ? "page" : undefined}
+          >
+            トップページ<small>HOME</small>
+          </a>
+        </li>
+        {site.nav.map((item) => (
+          <li>
+            <a
+              class="mobile-nav-link"
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}<small>{item.en}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <slot />
+
+    {showCtaBand && (
+      <section class="cta-band" aria-label="お問い合わせ・求人案内">
+        <div class="container cta-grid">
+          <div class="cta-card">
+            <div>
+              <span class="section-en cta-eyebrow">{site.ctaContact.eyebrow}</span>
+              <h3>{site.ctaContact.title}</h3>
+              <p class="cta-desc">{site.ctaContact.description}</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-accent" href={`tel:${site.telHref}`}>電話：{site.tel}</a>
+              <a class="btn btn-outline" href="/contact/">お問い合わせフォームへ</a>
+            </div>
+          </div>
+
+          <div class="cta-card">
+            <div>
+              <span class="section-en cta-eyebrow">{site.ctaRecruit.eyebrow}</span>
+              <h3>{site.ctaRecruit.title}</h3>
+              <p class="cta-desc">{site.ctaRecruit.description}</p>
+            </div>
+            <div>
+              <a class="btn btn-outline" href="/recruit/">求人情報・募集要項を見る</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
     <div class="container">
-      <span class="page-hero-en">404 NOT FOUND</span>
-      <h1 class="page-hero-title">お探しのページが見つかりません</h1>
-    </div>
-  </section>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-company-name">{site.companyName}</p>
+          <p class="footer-address">
+            {site.postalCode} {site.address}
+          </p>
+          <p class="footer-contact">
+            TEL：<a href={`tel:${site.telHref}`} class="footer-tel-link">{site.tel}</a><br>
+            FAX：{site.fax}
+          </p>
+        </div>
 
-  <section class="section">
-    <div class="container container--narrow">
-      <div class="section-header section-header--compact">
-        <span class="section-en">PAGE NOT FOUND</span>
-        <h2 class="section-title">URLが変更または削除された可能性があります</h2>
-        <p class="section-lead">
-          恐れ入りますが、URLをご確認いただくか、以下のリンクよりご希望のページへお進みください。
-        </p>
+        <div>
+          <h3 class="footer-heading">コンテンツ</h3>
+          <ul class="footer-links">
+            <li><a href="/">トップページ</a></li>
+            <li><a href="/business/">事業内容</a></li>
+            <li><a href="/strong/">当社の強み</a></li>
+            <li><a href="/result/">工事実績</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">企業情報・採用</h3>
+          <ul class="footer-links">
+            <li><a href="/company/">会社概要</a></li>
+            <li><a href="/contact/">お問い合わせ</a></li>
+            <li><a href="/recruit/">求人情報</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="section-more section-more--actions">
-        <a class="btn btn-primary" href="/">トップページへ戻る</a>
-        <a class="btn btn-outline" href="/business/">事業内容</a>
-        <a class="btn btn-outline" href="/result/">工事実績</a>
-        <a class="btn btn-accent" href="/contact/">お問い合わせ</a>
+      <div class="footer-bottom">
+        <span>{site.license}</span>
+        <small>{site.copyright}</small>
       </div>
     </div>
-  </section>
-</BaseLayout>
+  </footer>
+
+  <!-- Mobile Fixed Bottom CTA -->
+  <div class="mobile-sticky-bar" aria-label="クイックメニュー">
+    <a class="btn btn-primary" href={`tel:${site.telHref}`}>電話で相談</a>
+    <a class="btn btn-accent" href="/contact/">お問い合わせ</a>
+  </div>
+
+  {includeLightbox && (
+    <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="拡大表示を閉じる">閉じる</button>
+      <div class="lightbox-content">
+        <img class="lightbox-img" data-lightbox-img src="" alt="">
+        <p class="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </div>
+  )}
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
