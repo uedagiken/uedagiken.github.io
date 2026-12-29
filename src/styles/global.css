@@ -95,6 +95,18 @@ a:hover {
   top: 16px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -111,6 +123,14 @@ a:hover {
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: 16px;
+}
+
+.container--narrow {
+  max-width: 880px;
+}
+
+.container--medium {
+  max-width: 920px;
 }
 
 @media (min-width: 768px) {
@@ -138,9 +158,16 @@ a:hover {
   margin-bottom: 36px;
 }
 
+.section-header--compact {
+  margin-bottom: 28px;
+}
+
 @media (min-width: 768px) {
   .section-header {
     margin-bottom: 48px;
+  }
+  .section-header--compact {
+    margin-bottom: 28px;
   }
 }
 
@@ -170,6 +197,21 @@ a:hover {
 .section-more {
   text-align: center;
   margin-top: 36px;
+}
+
+.section-more--actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.mt-40 {
+  margin-top: 40px;
 }
 
 /* Header & Navigation */
@@ -578,6 +620,10 @@ a:hover {
   }
 }
 
+.card-split {
+  padding: 24px;
+}
+
 .feature-media {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
@@ -592,7 +638,7 @@ a:hover {
   object-fit: cover;
 }
 
-/* Dynamic Photo Slider (About Section) */
+/* Dynamic Photo Slider (WCAG 2.2 AA Compliant) */
 .media-slider {
   width: 100%;
 }
@@ -633,7 +679,7 @@ a:hover {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background-color: rgba(11, 25, 48, 0.68);
+  background-color: rgba(11, 25, 48, 0.72);
   color: #ffffff;
   font-size: 1.125rem;
   font-weight: 700;
@@ -645,7 +691,7 @@ a:hover {
 }
 
 .slider-btn:hover {
-  background-color: rgba(11, 25, 48, 0.9);
+  background-color: rgba(11, 25, 48, 0.92);
 }
 
 .slider-btn--prev {
@@ -656,28 +702,64 @@ a:hover {
   right: 10px;
 }
 
+.slider-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
 .slider-dots {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
 }
 
 .slider-dot {
+  min-width: 24px;
+  height: 24px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-dot::before {
+  content: "";
+  display: block;
   width: 12px;
   height: 12px;
-  padding: 0;
-  border: 0;
   border-radius: 999px;
   background-color: var(--color-border);
-  cursor: pointer;
   transition: width 0.25s ease, background-color 0.25s ease;
 }
 
-.slider-dot.is-active {
+.slider-dot.is-active::before {
   width: 28px;
   background-color: var(--color-primary);
+}
+
+.slider-toggle {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slider-toggle:hover {
+  background-color: var(--color-primary-light);
 }
 
 .strength-num {
@@ -701,6 +783,22 @@ a:hover {
   padding: 20px 24px;
   box-shadow: var(--shadow-sm);
   margin-top: 24px;
+}
+
+.info-box--center {
+  text-align: center;
+}
+
+.info-box-title {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  color: var(--color-primary);
+}
+
+.info-box-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
 }
 
 /* Google Map Embed Card */
@@ -828,6 +926,10 @@ a:hover {
   gap: 24px;
 }
 
+.grid--spacious {
+  gap: 32px;
+}
+
 .grid-2 {
   grid-template-columns: 1fr;
 }
@@ -899,8 +1001,18 @@ a:hover {
   color: var(--color-primary);
 }
 
+.card-title--lg {
+  font-size: 1.375rem;
+}
+
 .card-text {
   margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.method-feature {
+  margin-bottom: 0;
   color: var(--color-text-muted);
   font-size: 0.9375rem;
 }
@@ -1012,6 +1124,12 @@ a:hover {
   color: var(--color-text);
 }
 
+.result-body-note {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
 /* Company Page Specifics */
 .map-link-btn {
   display: inline-flex;
@@ -1107,12 +1225,29 @@ a:hover {
   gap: 20px;
 }
 
+.contact-tel-heading {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.contact-tel-lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
 .contact-tel-big {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
   color: var(--color-primary);
   text-decoration: none;
   line-height: 1.2;
+}
+
+.contact-fax-line {
+  font-weight: 700;
+  color: var(--color-text-muted);
 }
 
 .form-card {
@@ -1184,6 +1319,15 @@ textarea.form-control {
   resize: vertical;
 }
 
+.botcheck-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .privacy-box {
   background-color: var(--color-bg-alt);
   border: 1px solid var(--color-border-light);
@@ -1193,11 +1337,33 @@ textarea.form-control {
   font-size: 0.9375rem;
 }
 
+.privacy-title {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  color: var(--color-primary);
+}
+
+.privacy-intro {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
 .privacy-list {
   margin: 12px 0 0;
   padding-left: 20px;
   display: grid;
   gap: 10px;
+  color: var(--color-text-muted);
+}
+
+.confirm-title {
+  margin: 0 0 12px;
+  color: var(--color-primary);
+}
+
+.confirm-lead {
+  margin: 0 0 20px;
   color: var(--color-text-muted);
 }
 
@@ -1280,6 +1446,20 @@ textarea.form-control {
   font-size: 0.9375rem;
 }
 
+.cta-eyebrow {
+  color: #fbbf24;
+}
+
+.cta-desc {
+  margin-top: 8px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .site-footer {
   background-color: #0b1526;
   color: #cbd5e1;
@@ -1305,6 +1485,24 @@ textarea.form-control {
   font-size: 1.25rem;
   font-weight: 800;
   color: #ffffff;
+}
+
+.footer-address {
+  margin: 0 0 8px;
+}
+
+.footer-contact {
+  margin: 0;
+}
+
+.footer-tel-link {
+  color: #ffffff;
+}
+
+.footer-heading {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 1rem;
 }
 
 .footer-links {
