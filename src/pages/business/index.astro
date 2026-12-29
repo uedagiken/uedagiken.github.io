@@ -42,7 +42,7 @@ import business from "../../data/business.json";
         </div>
 
         <div class="feature-media">
-          <img src={business.overview.image} alt={business.overview.imageAlt} width="720" height="540" loading="eager">
+          <img src={business.overview.image} alt={business.overview.imageAlt} width="720" height="540" loading="eager" decoding="async">
         </div>
       </div>
     </div>
@@ -57,19 +57,19 @@ import business from "../../data/business.json";
         <p class="section-lead">{business.methodsSection.lead}</p>
       </div>
 
-      <div class="grid" style="gap: 32px;">
+      <div class="grid grid--spacious">
         {business.methods.map((method) => (
           <article class="card">
-            <div class="feature-split" style="padding: 24px;">
+            <div class="feature-split card-split">
               <div class="feature-media">
-                <img src={method.image} alt={method.imageAlt} width="640" height="480" loading="lazy">
+                <img src={method.image} alt={method.imageAlt} width="640" height="480" loading="lazy" decoding="async">
               </div>
               <div>
                 <span class="card-badge">{method.badge}</span>
-                <h3 class="card-title" style="font-size: 1.375rem;">{method.title}</h3>
+                <h3 class="card-title card-title--lg">{method.title}</h3>
                 <p>{method.description}</p>
                 {method.feature && (
-                  <p style="margin-bottom: 0; color: var(--color-text-muted); font-size: 0.9375rem;">
+                  <p class="method-feature">
                     <strong>特徴：</strong>{method.feature}
                   </p>
                 )}
