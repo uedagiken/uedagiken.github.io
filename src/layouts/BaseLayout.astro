@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import "../styles/global.css";
 import site from "../data/site.json";
 
@@ -45,13 +46,17 @@ const toAlpha = (val: unknown, fallback: number): string => {
   return (clamped / 100).toFixed(2);
 };
 
-const styleVars = [
-  safeHeroBg ? `--hero-bg-image: url("${safeHeroBg}")` : "",
-  `--hero-bg-opacity: ${toAlpha(siteExtras.heroBgOpacity, 100)}`,
-  `--hero-overlay-opacity: ${toAlpha(siteExtras.heroOverlayOpacity, 45)}`,
-  `--page-hero-overlay-opacity: ${toAlpha(siteExtras.pageHeroOverlayOpacity, 35)}`,
-  `--hero-media-opacity: ${toAlpha(siteExtras.heroMediaOpacity, 100)}`
-].filter(Boolean).join("; ");
+const cssLines = [
+  safeHeroBg ? `  --hero-bg-image: url("${safeHeroBg}");` : "",
+  `  --hero-bg-opacity: ${toAlpha(siteExtras.heroBgOpacity, 100)};`,
+  `  --hero-overlay-opacity: ${toAlpha(siteExtras.heroOverlayOpacity, 45)};`,
+  `  --page-hero-overlay-opacity: ${toAlpha(siteExtras.pageHeroOverlayOpacity, 35)};`,
+  `  --hero-media-opacity: ${toAlpha(siteExtras.heroMediaOpacity, 100)};`
+].filter(Boolean);
+
+const dynamicRootCss = `:root {\n${cssLines.join("\n")}\n}`;
+const dynamicCssHash = createHash("sha256").update(dynamicRootCss).digest("base64");
+Astro.csp?.insertStyleHash(`sha256-${dynamicCssHash}`);
 ---
 
 <!DOCTYPE html>
@@ -71,11 +76,13 @@ const styleVars = [
   <meta property="og:site_name" content={site.companyName}>
   <meta property="og:locale" content="ja_JP">
 
+  <style is:inline set:html={dynamicRootCss} />
+
   {structuredData && (
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   )}
 </head>
-<body style={styleVars}>
+<body>
   <a class="skip-link" href="#main-content">本文へ移動</a>
 
   <!-- Header -->
@@ -139,7 +146,7 @@ const styleVars = [
   </header>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true" role="dialog" aria-modal="true" aria-label="スマートフォンメニュー">
     <div class="mobile-drawer-header">
       <span class="mobile-drawer-title">{site.companyName}</span>
       <button type="button" class="menu-close" data-menu-close aria-label="メニューを閉じる">閉じる</button>
@@ -179,11 +186,11 @@ const styleVars = [
         <div class="container cta-grid">
           <div class="cta-card">
             <div>
-              <span class="section-en" style="color: #fbbf24;">{site.ctaContact.eyebrow}</span>
+              <span class="section-en cta-eyebrow">{site.ctaContact.eyebrow}</span>
               <h3>{site.ctaContact.title}</h3>
-              <p style="margin-top: 8px;">{site.ctaContact.description}</p>
+              <p class="cta-desc">{site.ctaContact.description}</p>
             </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <div class="cta-actions">
               <a class="btn btn-accent" href={`tel:${site.telHref}`}>電話：{site.tel}</a>
               <a class="btn btn-outline" href="/contact/">お問い合わせフォームへ</a>
             </div>
@@ -191,9 +198,9 @@ const styleVars = [
 
           <div class="cta-card">
             <div>
-              <span class="section-en" style="color: #fbbf24;">{site.ctaRecruit.eyebrow}</span>
+              <span class="section-en cta-eyebrow">{site.ctaRecruit.eyebrow}</span>
               <h3>{site.ctaRecruit.title}</h3>
-              <p style="margin-top: 8px;">{site.ctaRecruit.description}</p>
+              <p class="cta-desc">{site.ctaRecruit.description}</p>
             </div>
             <div>
               <a class="btn btn-outline" href="/recruit/">求人情報・募集要項を見る</a>
@@ -210,17 +217,17 @@ const styleVars = [
       <div class="footer-grid">
         <div>
           <p class="footer-company-name">{site.companyName}</p>
-          <p style="margin: 0 0 8px;">
+          <p class="footer-address">
             {site.postalCode} {site.address}
           </p>
-          <p style="margin: 0;">
-            TEL：<a href={`tel:${site.telHref}`} style="color: #ffffff;">{site.tel}</a><br>
+          <p class="footer-contact">
+            TEL：<a href={`tel:${site.telHref}`} class="footer-tel-link">{site.tel}</a><br>
             FAX：{site.fax}
           </p>
         </div>
 
         <div>
-          <h3 style="margin: 0 0 12px; color: #ffffff; font-size: 1rem;">コンテンツ</h3>
+          <h3 class="footer-heading">コンテンツ</h3>
           <ul class="footer-links">
             <li><a href="/">トップページ</a></li>
             <li><a href="/business/">事業内容</a></li>
@@ -230,7 +237,7 @@ const styleVars = [
         </div>
 
         <div>
-          <h3 style="margin: 0 0 12px; color: #ffffff; font-size: 1rem;">企業情報・採用</h3>
+          <h3 class="footer-heading">企業情報・採用</h3>
           <ul class="footer-links">
             <li><a href="/company/">会社概要</a></li>
             <li><a href="/contact/">お問い合わせ</a></li>
