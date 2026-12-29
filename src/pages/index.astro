@@ -101,7 +101,7 @@ const structuredData = {
     </div>
   </section>
 
-  <!-- About & What is Yamadome (with Dynamic Photo Slider) -->
+  <!-- About & What is Yamadome (with WCAG 2.2 AA Dynamic Photo Slider) -->
   <section class="section">
     <div class="container">
       <div class="feature-split">
@@ -117,13 +117,19 @@ const structuredData = {
             <div class="media-slider-viewport">
               <div class="media-slider-track" data-slider-track>
                 {aboutSlides.map((src, index) => (
-                  <div class="media-slide" data-slide>
+                  <div
+                    class="media-slide"
+                    data-slide
+                    aria-hidden={index === 0 ? "false" : "true"}
+                    inert={index !== 0}
+                  >
                     <img
                       src={src}
                       alt={`${home.about.imageAlt || home.about.title}（${index + 1}/${aboutSlides.length}）`}
                       width="720"
                       height="540"
                       loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
                     >
                   </div>
                 ))}
@@ -147,16 +153,28 @@ const structuredData = {
               </button>
             </div>
 
-            <div class="slider-dots" role="tablist" aria-label="写真の切り替え">
-              {aboutSlides.map((_, index) => (
-                <button
-                  type="button"
-                  class={`slider-dot${index === 0 ? " is-active" : ""}`}
-                  data-slider-dot={String(index)}
-                  aria-label={`${index + 1}枚目の写真を表示`}
-                  aria-pressed={index === 0 ? "true" : "false"}
-                ></button>
-              ))}
+            <div class="slider-controls">
+              <div class="slider-dots" role="group" aria-label="写真の切り替え">
+                {aboutSlides.map((_, index) => (
+                  <button
+                    type="button"
+                    class={`slider-dot${index === 0 ? " is-active" : ""}`}
+                    data-slider-dot={String(index)}
+                    aria-label={`${index + 1}枚目の写真を表示`}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                  ></button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                class="slider-toggle"
+                data-slider-toggle
+                aria-pressed="false"
+                aria-label="写真の自動スライドを一時停止"
+              >
+                一時停止
+              </button>
             </div>
           </div>
         ) : (
@@ -167,6 +185,7 @@ const structuredData = {
               width="720"
               height="540"
               loading="lazy"
+              decoding="async"
             >
           </div>
         )}
@@ -177,12 +196,8 @@ const structuredData = {
           <p>{home.about.body}</p>
 
           <div class="info-box">
-            <h3 style="margin: 0 0 8px; font-size: 1.0625rem; color: var(--color-primary);">
-              {home.about.boxTitle}
-            </h3>
-            <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
-              {home.about.boxBody}
-            </p>
+            <h3 class="info-box-title">{home.about.boxTitle}</h3>
+            <p class="info-box-text">{home.about.boxBody}</p>
           </div>
         </div>
       </div>
@@ -229,7 +244,7 @@ const structuredData = {
         {mainMethods.map((method) => (
           <article class="card">
             <div class="card-media">
-              <img src={method.image} alt={method.imageAlt} width="640" height="400" loading="lazy">
+              <img src={method.image} alt={method.imageAlt} width="640" height="400" loading="lazy" decoding="async">
             </div>
             <div class="card-body">
               <span class="card-badge">{method.badge}</span>
@@ -240,7 +255,7 @@ const structuredData = {
         ))}
       </div>
 
-      <div class="info-box" style="text-align: center;">
+      <div class="info-box info-box--center">
         <strong>{home.business.otherLabel}</strong>{home.business.otherItemsText}
       </div>
 
@@ -263,7 +278,7 @@ const structuredData = {
         {displayResults.map((item) => (
           <article class="card">
             <div class="card-media">
-              <img src={item.data.mainImage} alt={`${item.data.title}の施工写真`} width="640" height="400" loading="lazy">
+              <img src={item.data.mainImage} alt={`${item.data.title}の施工写真`} width="640" height="400" loading="lazy" decoding="async">
             </div>
             <div class="card-body">
               <span class="card-badge">{item.data.areaLabel}</span>
@@ -331,7 +346,7 @@ const structuredData = {
             </tbody>
           </table>
 
-          <div style="margin-top: 24px;">
+          <div class="mt-24">
             <a class="btn btn-outline" href="/company/">{home.companySection.buttonLabel}</a>
           </div>
         </div>
