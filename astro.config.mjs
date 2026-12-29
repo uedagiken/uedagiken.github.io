@@ -3,6 +3,9 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://uedagiken.github.io",
+  markdown: {
+    syntaxHighlight: false
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith("/404/") && !page.endsWith("/404.html")
