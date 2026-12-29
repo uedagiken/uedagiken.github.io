@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import "../styles/global.css";
 import site from "../data/site.json";
+import home from "../data/home.json";
 
 interface Props {
   title: string;
@@ -12,6 +13,7 @@ interface Props {
   structuredData?: Record<string, unknown>;
   includeLightbox?: boolean;
   showCtaBand?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -22,7 +24,8 @@ const {
   currentPath = "/",
   structuredData,
   includeLightbox = false,
-  showCtaBand = true
+  showCtaBand = true,
+  noindex = false
 } = Astro.props;
 
 type SiteExtras = {
@@ -57,6 +60,34 @@ const cssLines = [
 const dynamicRootCss = `:root {\n${cssLines.join("\n")}\n}`;
 const dynamicCssHash = createHash("sha256").update(dynamicRootCss).digest("base64");
 Astro.csp?.insertStyleHash(`sha256-${dynamicCssHash}`);
+
+const preloadHeroMedia = currentPath === "/" && home.hero?.image ? home.hero.image : "";
+const ogImageCandidate = safeHeroBg || home.hero?.image || logoImage || "/favicon.svg";
+const ogImageUrl = new URL(ogImageCandidate, Astro.site).toString();
+
+const matchedNav = site.nav.find((item) => item.href === currentPath);
+const pageLabel = matchedNav?.label || title.split("｜")[0] || title;
+const breadcrumbJsonLd =
+  currentPath !== "/" && !noindex
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "ホーム",
+            item: new URL("/", Astro.site).toString()
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: pageLabel,
+            item: canonicalUrl
+          }
+        ]
+      }
+    : null;
 ---
 
 <!DOCTYPE html>
@@ -66,20 +97,33 @@ Astro.csp?.insertStyleHash(`sha256-${dynamicCssHash}`);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <link rel="canonical" href={canonicalUrl}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {logoImage && <link rel="apple-touch-icon" href={logoImage}>}
 
-  <!-- OGP -->
+  {safeHeroBg && <link rel="preload" as="image" href={safeHeroBg} fetchpriority="high">}
+  {preloadHeroMedia && preloadHeroMedia !== safeHeroBg && (
+    <link rel="preload" as="image" href={preloadHeroMedia} fetchpriority="high">
+  )}
+
+  <!-- OGP & Twitter Card -->
   <meta property="og:type" content={ogType}>
   <meta property="og:title" content={title}>
   {description && <meta property="og:description" content={description} />}
   <meta property="og:url" content={canonicalUrl}>
   <meta property="og:site_name" content={site.companyName}>
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content={ogImageUrl}>
+  <meta name="twitter:card" content="summary_large_image">
 
   <style is:inline set:html={dynamicRootCss} />
 
   {structuredData && (
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  )}
+  {breadcrumbJsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   )}
 </head>
 <body>
