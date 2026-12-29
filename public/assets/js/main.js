@@ -1,7 +1,27 @@
 (() => {
   "use strict";
 
-  // 1. Mobile Drawer Navigation
+  const focusableSelector =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const trapFocus = (container, event) => {
+    if (event.key !== "Tab" || !container) return;
+    const focusables = Array.from(container.querySelectorAll(focusableSelector)).filter(
+      (el) => el.offsetParent !== null || el === document.activeElement
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  // 1. Mobile Drawer Navigation (with Focus Trap)
   const openBtn = document.querySelector("[data-menu-open]");
   const closeBtn = document.querySelector("[data-menu-close]");
   const drawer = document.querySelector("[data-mobile-drawer]");
@@ -26,22 +46,31 @@
     closeBtn.addEventListener("click", () => toggleMenu(false));
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer?.classList.contains("is-open")) {
-      toggleMenu(false);
+    if (drawer?.classList.contains("is-open")) {
+      if (e.key === "Escape") {
+        toggleMenu(false);
+      } else {
+        trapFocus(drawer, e);
+      }
     }
   });
 
-  // 2. Photo Lightbox
+  // 2. Photo Lightbox (with Focus Trap & Return Focus)
   const lightbox = document.querySelector("[data-lightbox]");
   const lightboxImg = document.querySelector("[data-lightbox-img]");
   const lightboxCaption = document.querySelector("[data-lightbox-caption]");
   const lightboxClose = document.querySelector("[data-lightbox-close]");
+  let lastLightboxTrigger = null;
 
   const closeLightbox = () => {
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+      lastLightboxTrigger.focus();
+      lastLightboxTrigger = null;
+    }
   };
 
   document.querySelectorAll("[data-lightbox-trigger]").forEach((trigger) => {
@@ -51,6 +80,7 @@
       const src = trigger.getAttribute("href") || trigger.dataset.src;
       const caption = trigger.dataset.caption || "";
       if (!src) return;
+      lastLightboxTrigger = trigger;
       lightboxImg.src = src;
       lightboxImg.alt = caption;
       if (lightboxCaption) lightboxCaption.textContent = caption;
@@ -69,31 +99,52 @@
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
-        closeLightbox();
+      if (lightbox.classList.contains("is-open")) {
+        if (e.key === "Escape") {
+          closeLightbox();
+        } else {
+          trapFocus(lightbox, e);
+        }
       }
     });
   }
 
-  // 3. Dynamic Photo Slider
+  // 3. Dynamic Photo Slider (WCAG 2.2 SC 2.2.2 Compliant)
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-slider]").forEach((slider) => {
     const track = slider.querySelector("[data-slider-track]");
     const slides = slider.querySelectorAll("[data-slide]");
     const prevBtn = slider.querySelector("[data-slider-prev]");
     const nextBtn = slider.querySelector("[data-slider-next]");
+    const toggleBtn = slider.querySelector("[data-slider-toggle]");
     const dots = slider.querySelectorAll("[data-slider-dot]");
 
     if (!track || slides.length <= 1) return;
 
     let current = 0;
-    let isPaused = false;
+    let hoverOrFocusPaused = false;
+    let userPaused = prefersReducedMotion;
     let touchStartX = 0;
     const intervalMs = Math.max(2000, Number(slider.dataset.interval) || 4000);
+
+    const syncToggleButton = () => {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = userPaused ? "再生" : "一時停止";
+      toggleBtn.setAttribute("aria-pressed", String(userPaused));
+      toggleBtn.setAttribute(
+        "aria-label",
+        userPaused ? "写真の自動スライドを再開" : "写真の自動スライドを一時停止"
+      );
+    };
 
     const goTo = (nextIndex) => {
       current = (nextIndex + slides.length) % slides.length;
       track.style.transform = `translateX(-${current * 100}%)`;
+      slides.forEach((slide, idx) => {
+        const isCurrent = idx === current;
+        slide.setAttribute("aria-hidden", String(!isCurrent));
+        slide.inert = !isCurrent;
+      });
       dots.forEach((dot, idx) => {
         const active = idx === current;
         dot.classList.toggle("is-active", active);
@@ -101,8 +152,18 @@
       });
     };
 
+    goTo(0);
+    syncToggleButton();
+
     if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        syncToggleButton();
+      });
+    }
 
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
@@ -111,10 +172,14 @@
       });
     });
 
-    slider.addEventListener("mouseenter", () => { isPaused = true; });
-    slider.addEventListener("mouseleave", () => { isPaused = false; });
-    slider.addEventListener("focusin", () => { isPaused = true; });
-    slider.addEventListener("focusout", () => { isPaused = false; });
+    slider.addEventListener("mouseenter", () => { hoverOrFocusPaused = true; });
+    slider.addEventListener("mouseleave", () => { hoverOrFocusPaused = false; });
+    slider.addEventListener("focusin", () => { hoverOrFocusPaused = true; });
+    slider.addEventListener("focusout", (e) => {
+      if (!slider.contains(e.relatedTarget)) {
+        hoverOrFocusPaused = false;
+      }
+    });
 
     slider.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0]?.clientX ?? 0;
@@ -128,16 +193,17 @@
       }
     }, { passive: true });
 
-    if (!prefersReducedMotion) {
-      window.setInterval(() => {
-        if (!isPaused) goTo(current + 1);
-      }, intervalMs);
-    }
+    window.setInterval(() => {
+      if (!userPaused && !hoverOrFocusPaused) {
+        goTo(current + 1);
+      }
+    }, intervalMs);
   });
 
-  // 4. Result Area Filter
+  // 4. Result Area Filter (with aria-live announcement)
   const filterButtons = document.querySelectorAll("[data-filter]");
   const resultCards = document.querySelectorAll(".result-card");
+  const filterStatus = document.querySelector("[data-filter-status]");
   if (filterButtons.length && resultCards.length) {
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -147,9 +213,15 @@
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", String(active));
         });
+        let visibleCount = 0;
         resultCards.forEach((card) => {
-          card.hidden = area !== "all" && card.dataset.area !== area;
+          const hide = area !== "all" && card.dataset.area !== area;
+          card.hidden = hide;
+          if (!hide) visibleCount += 1;
         });
+        if (filterStatus) {
+          filterStatus.textContent = `${btn.textContent?.trim() || ""} を表示中（${visibleCount}件）`;
+        }
       });
     });
   }
