@@ -7,7 +7,7 @@ workType: 掘削工事
 detail: シートパイル圧入工事
 featured: true
 order: 2
-mainImage: /assets/images/result/s_02.jpg
+mainImage: /assets/images/result/01-kocs.jpg
 gallery:
   - /assets/images/result/02.jpg
 ---
