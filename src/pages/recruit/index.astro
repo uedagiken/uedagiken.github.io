@@ -40,11 +40,11 @@ import recruit from "../../data/recruit.json";
         </div>
 
         <div class="feature-media">
-          <img src={recruit.message.image} alt={recruit.message.imageAlt} width="720" height="540" loading="eager">
+          <img src={recruit.message.image} alt={recruit.message.imageAlt} width="720" height="540" loading="eager" decoding="async">
         </div>
       </div>
 
-      <div class="grid grid-3" style="margin-top: 40px;">
+      <div class="grid grid-3 mt-40">
         {recruit.merits.map((merit) => (
           <article class="card">
             <div class="card-body">
@@ -60,7 +60,7 @@ import recruit from "../../data/recruit.json";
 
   <!-- Job Requirements -->
   <section class="section section--alt">
-    <div class="container" style="max-width: 920px;">
+    <div class="container container--medium">
       <div class="section-header">
         <span class="section-en">{recruit.requirements.en}</span>
         <h2 class="section-title">{recruit.requirements.title}</h2>
@@ -83,7 +83,7 @@ import recruit from "../../data/recruit.json";
         </tbody>
       </table>
 
-      <div class="section-more" style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+      <div class="section-more section-more--actions">
         <a class="btn btn-accent" href={`tel:${site.telHref}`}>お電話で応募・相談する（{site.tel}）</a>
         <a class="btn btn-primary" href="/contact/">応募フォームへ進む</a>
       </div>
